@@ -65,6 +65,28 @@ export function renderResult(cell, row, betting) {
   cell.append(cell.ownerDocument.createTextNode(resultText(row, betting)));
 }
 
+export function renderLateMail(cell, isLate) {
+  const existing = cell.querySelector(".late-mail-badge");
+  if (!isLate) {
+    existing?.remove();
+    return;
+  }
+  if (existing) return;
+  const badge = cell.ownerDocument.createElement("span");
+  badge.className = "late-mail-badge";
+  badge.title = "Selection added after the morning email";
+  const image = cell.ownerDocument.createElement("img");
+  image.src = "/assets/TrackIQ_Late_Mail.png";
+  image.alt = "";
+  image.loading = "lazy";
+  image.width = 52;
+  image.height = 52;
+  const label = cell.ownerDocument.createElement("span");
+  label.textContent = "Late Mail";
+  badge.append(image, label);
+  cell.append(badge);
+}
+
 export function scoreQuaddieLeg(race, selections) {
   if (!race) throw new Error("Quaddie race is not covered by the verified daily results");
   if (race.status !== "final") return { status: race.status, winning_numbers: [] };
@@ -233,6 +255,7 @@ export function validateLiveResults(data, expectedDate, now = Date.now()) {
     if (!row || typeof row.venue !== "string" || !row.venue || !Number.isInteger(row.number) ||
         row.number < 1 || !Number.isInteger(row.runner_number) || row.runner_number < 1 ||
         typeof row.horse !== "string" || !row.horse || typeof row.label !== "string" ||
+        (row.publication_source !== undefined && row.publication_source !== "website") ||
         !["pending", "interim", "final", "refunded"].includes(row.status) ||
         (row.trophy !== undefined && row.trophy !== null && !["gold", "silver", "bronze"].includes(row.trophy)) ||
         (row.profit_units !== undefined && row.profit_units !== null && !Number.isFinite(row.profit_units))) {
@@ -419,7 +442,7 @@ export function mountLiveResults(script) {
         cell.textContent = "Pending";
         row.append(cell);
         rows.push({ venue: race[1], number: Number(race[2]), runnerNumber: Number(runner[1]),
-          horse: runner[2].trim(), cell });
+          horse: runner[2].trim(), runnerCell: row.cells[1], cell });
       }
     }
     sections.push({ product, net, status, rows });
@@ -472,9 +495,11 @@ export function mountLiveResults(script) {
             item.runner_number === row.runnerNumber && item.horse === row.horse);
           if (!result) {
             console.error("Live result row does not match the published selection:", row.venue, row.number, row.horse);
+            renderLateMail(row.runnerCell, false);
             row.cell.textContent = "Result identity needs review";
             continue;
           }
+          renderLateMail(row.runnerCell, result.publication_source === "website");
           renderResult(row.cell, result, Boolean(section.product));
           row.cell.classList.toggle("live-result-loss", result?.profit_units < 0);
         }
