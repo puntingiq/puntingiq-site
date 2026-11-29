@@ -157,7 +157,7 @@ function renderHotAlerts(host, items, date, storage, kind) {
         "Final race results with identity-verified racecard attribution and provisional unplaced starts while full fields are pending; late changes may correct totals. " :
         "All runners, not just TrackIQ picks. Official names and confirmed starts in final results; full-field updates may arrive later. ") +
       "At least two winners and a 50% WIN strike rate at this meeting. Meeting form, not additional betting advice." :
-      system ? "Published morning odds. Each system is assessed separately." :
+      system ? "Published advised odds. Each system is assessed separately." :
       item.completed ? "Top-ranked TrackIQ runners. All races final; scratchings and abandoned races excluded." :
         item.interim_races ?
           "Top-ranked TrackIQ runners. Reported interim finishes and estimated unplaced results count; totals update when confirmed." :
