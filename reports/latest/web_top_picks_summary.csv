@@ -1,93 +1,44 @@
 race,runner,odds,result,tier,silk_url
-Ascot R1,#2 Ripper Farooq,W4.20 / P1.65,WON,,https://cdn.silks.racing.com/bb/89492.png
-Ascot R2,#11 Ruthless Angel,W3.90 / P1.75,7,,https://cdn.silks.racing.com/bb/210649.png
-Ascot R3,#4 Holler Nuff,W8.00 / P2.30,6,,https://cdn.silks.racing.com/bb/131914.png
-Ascot R4,#2 In Situ,W1.95 / P1.20,12,,https://cdn.silks.racing.com/bb/205127.png
-Ascot R5,#6 Snitzalatte,W12.00 / P2.60,5,,https://cdn.silks.racing.com/bb/8768.png
-Ascot R6,#6 Market Snitz,W3.00 / P1.45,WON,,https://cdn.silks.racing.com/bb/10605.png
-Ascot R7,#4 One Last Resort,W3.20 / P1.55,4,,https://cdn.silks.racing.com/bb/192522.png
-Ascot R8,#1 Ladies Pro,W2.40 / P1.28,4,,https://cdn.silks.racing.com/bb/205967.png
-Ascot R9,#1 Overpass,W2.35 / P1.30,4,,https://cdn.silks.racing.com/bb/178159.png
-Ascot R10,#2 Bolta,W15.00 / P3.70,7,,https://cdn.silks.racing.com/bb/37935.png
-Darwin R1,#1 Tears Are Flowing,W1.55 / P1.16,4,,https://cdn.silks.racing.com/bb/37863.png
-Darwin R2,#2 Ask Your Mother,W3.40 / P1.53,3,,https://cdn.silks.racing.com/bb/201996.png
-Darwin R3,#2 Mods,W2.35 / P1.33,3,,https://cdn.silks.racing.com/bb/201607.png
-Darwin R4,#1 Bold Suitor,W2.05 / P1.30,WON,Bronze,https://cdn.silks.racing.com/bb/106016.png
-Darwin R5,#1 Field Of Flutes,W2.80 / P1.60,3,Bronze,https://cdn.silks.racing.com/bb/106016.png
-Darwin R6,#2 Fury,W1.70 / P1.18,2,,https://cdn.silks.racing.com/bb/106016.png
-Doomben R1,#2 Deals,W11.00 / P2.60,6,,https://cdn.silks.racing.com/bb/113289.png
-Doomben R2,#7 Twisted Queen,W3.80 / P1.50,4,,https://cdn.silks.racing.com/bb/199542.png
-Doomben R3,#6 Hot Majesty,W5.00 / P1.80,5,,https://cdn.silks.racing.com/bb/179881.png
-Doomben R4,#14 Vivika,W3.10 / P1.60,7,,https://cdn.silks.racing.com/bb/118349.png
-Doomben R5,#12 Southern Heiress,W1.85 / P1.14,2,,https://cdn.silks.racing.com/bb/45921.png
-Doomben R6,#3 Aztec State,W20.00 / P2.50,2,,https://cdn.silks.racing.com/bb/174064.png
-Doomben R7,#11 Scheherazade,W8.00 / P2.40,4,,https://cdn.silks.racing.com/bb/129991.png
-Doomben R8,#5 Kintyre,W10.00 / P2.40,2,,https://cdn.silks.racing.com/bb/7266.png
-Doomben R9,#1 Leg Drive,W15.00 / P4.50,6,,https://cdn.silks.racing.com/bb/63049.png
-Doomben R10,#13 Cardonette,W5.00 / P1.80,2,,https://cdn.silks.racing.com/bb/6904.png
-Kembla Grange R1,#1 Strawberry Impact,W2.40 / P1.35,WON,,https://cdn.silks.racing.com/bb/201254.png
-Kembla Grange R2,#3 Glamour Magic,W3.10 / P1.35,WON,,https://cdn.silks.racing.com/bb/7507.png
-Kembla Grange R3,#6 Bundy Belle,W1.85 / P1.20,WON,,https://cdn.silks.racing.com/bb/194998.png
-Kembla Grange R4,#11 Miss Serengeti,W26.00 / P5.00,5,,https://cdn.silks.racing.com/bb/155.png
-Kembla Grange R5,#3 Smoke 'N' Darts,W2.60 / P1.50,4,,https://cdn.silks.racing.com/bb/169221.png
-Kembla Grange R6,#1 Markos Port,W4.50 / P1.55,WON,,https://cdn.silks.racing.com/bb/203092.png
-Kembla Grange R7,#3 Sur Nova Centauri,W1.95 / P1.14,WON,,https://cdn.silks.racing.com/bb/202484.png
-Kempsey R1,#1 Billybago,W20.00 / P3.10,2,,https://cdn.silks.racing.com/bb/163096.png
-Kempsey R2,#1 She's A Wild One,W2.15 / P1.17,WON,,https://cdn.silks.racing.com/bb/163096.png
-Kempsey R3,#5 Yianni,W16.00 / P3.20,5,,https://cdn.silks.racing.com/bb/101523.png
-Kempsey R4,#3 Tickle My Tosen,W3.40 / P1.80,WON,,https://cdn.silks.racing.com/bb/199855.png
-Kempsey R5,#1 Tibetan Power,W7.50 / P2.38,8,,https://cdn.silks.racing.com/bb/161140.png
-Kempsey R6,#10 Sir Freddie,W19.00 / P4.00,6,,https://cdn.silks.racing.com/bb/7238.png
-Morphettville Parks R1,#1 Miss Parton,W2.40 / P1.40,WON,,https://cdn.silks.racing.com/bb/187802.png
-Morphettville Parks R2,#1 Durham,W7.00 / P2.20,2,,https://cdn.silks.racing.com/bb/151206.png
-Morphettville Parks R3,#3 Expeeare,W3.50 / P1.50,3,,https://cdn.silks.racing.com/bb/204376.png
-Morphettville Parks R4,#1 Hot Statement,W6.50 / P2.15,WON,,https://cdn.silks.racing.com/bb/129266.png
-Morphettville Parks R5,#8 Harmonic Dancer,W3.20 / P1.50,8,,https://cdn.silks.racing.com/bb/106017.png
-Morphettville Parks R6,#3 Katrina's Legacy,W13.00 / P3.60,2,,https://cdn.silks.racing.com/bb/22629.png
-Morphettville Parks R7,#13 Tobikko,W1.95 / P1.14,WON,,https://cdn.silks.racing.com/bb/118087.png
-Morphettville Parks R8,#12 Shystar,W3.70 / P1.70,7,,https://cdn.silks.racing.com/bb/187597.png
-Morphettville Parks R9,#9 Rousing Refrain,W6.50 / P2.35,4,,https://cdn.silks.racing.com/bb/193372.png
-Rosehill Gardens R2,#4 Darn Cute,W4.80 / P1.75,8,,https://cdn.silks.racing.com/bb/14776.png
-Rosehill Gardens R3,#11 Yesspecially,W3.40 / P1.50,2,,https://cdn.silks.racing.com/bb/195598.png
-Rosehill Gardens R4,#2 Agent Zero,W3.70 / P1.50,4,,https://cdn.silks.racing.com/bb/91256.png
-Rosehill Gardens R5,#3 Probability Theory,W8.00 / P2.70,WON,,https://cdn.silks.racing.com/bb/15159.png
-Rosehill Gardens R6,#18 Grandini,W81.00 / P12.25,16,,https://cdn.silks.racing.com/bb/108464.png
-Rosehill Gardens R7,#7 Polyglot,W7.00 / P1.95,7,,https://cdn.silks.racing.com/bb/178159.png
-Rosehill Gardens R8,#7 Glorious Moments,W3.20 / P1.50,8,,https://cdn.silks.racing.com/bb/176605.png
-Rosehill Gardens R9,#10 Paltrow Miss,W3.20 / P1.55,WON,,https://cdn.silks.racing.com/bb/183831.png
-Sportsbet Sandown Hillside R1,#10 Jenni You Think,W2.80 / P1.40,2,,https://cdn.silks.racing.com/bb/183160.png
-Sportsbet Sandown Hillside R2,#8 Bacash,W7.50 / P2.60,10,,https://cdn.silks.racing.com/bb/196898.png
-Sportsbet Sandown Hillside R3,#3 Town Planner,W6.50 / P1.60,2,,https://cdn.silks.racing.com/bb/178256.png
-Sportsbet Sandown Hillside R4,#1 Royal Press,W3.50 / P1.65,2,,https://cdn.silks.racing.com/bb/187802.png
-Sportsbet Sandown Hillside R5,#9 Tres Magnifique,W7.00 / P2.00,3,,https://cdn.silks.racing.com/bb/72045.png
-Sportsbet Sandown Hillside R6,#1 Cavill Avenue,W1.80 / P1.14,WON,,https://cdn.silks.racing.com/bb/201330.png
-Sportsbet Sandown Hillside R7,#4 Manzor Blue,W3.10 / P1.55,WON,,https://cdn.silks.racing.com/bb/168727.png
-Sportsbet Sandown Hillside R8,#4 Punch Lane,W6.00 / P1.88,5,,https://cdn.silks.racing.com/bb/1952.png
-Sportsbet Sandown Hillside R9,#8 Nobler,W2.30 / P1.25,3,,https://cdn.silks.racing.com/bb/168727.png
-Sportsbet Sandown Hillside R10,#6 Somewhere,W5.00 / P1.90,WON,,https://cdn.silks.racing.com/bb/22623.png
-TAB Park Gold Coast R2,#6 Alto Luna,W8.50 / P3.00,4,,https://cdn.silks.racing.com/bb/187027.png
-TAB Park Gold Coast R4,#1 Morning Sun,W3.10 / P1.30,3,,https://cdn.silks.racing.com/bb/174064.png
-TAB Park Gold Coast R5,#2 Spirit Of Brodie,W8.00 / P2.00,6,,https://cdn.silks.racing.com/bb/197605.png
-TAB Park Gold Coast R6,#1 Zouthur,W4.40 / P1.75,4,,https://cdn.silks.racing.com/bb/2409.png
-Toowoomba R1,#1 Bole Le,W2.20 / P1.20,3,,https://cdn.silks.racing.com/bb/53094.png
-Toowoomba R2,#1 Kirksville,W1.80 / P1.14,WON,,https://cdn.silks.racing.com/bb/12770.png
-Toowoomba R3,#4 Ladies Ocean Run,W4.80 / P1.40,2,,https://cdn.silks.racing.com/bb/208501.png
-Toowoomba R4,#2 Sir Goldalot,W1.95 / P1.18,2,,https://cdn.silks.racing.com/bb/205890.png
-Toowoomba R5,#6 On The Cusp,W2.50 / P1.24,WON,,https://cdn.silks.racing.com/bb/197908.png
-Toowoomba R6,#4 Dr Farthing,W1.65 / P1.18,5,,https://cdn.silks.racing.com/bb/12770.png
-Toowoomba R7,#4 Laurels,W1.75 / P1.20,5,,https://cdn.silks.racing.com/bb/196970.png
-Toowoomba R8,#4 Hello Mistress,W2.50 / P1.26,3,,https://cdn.silks.racing.com/bb/189393.png
-Wagga Riverside R1,#7 Kathleen's Prayer,W15.00 / P3.70,4,,https://cdn.silks.racing.com/bb/123848.png
-Wagga Riverside R2,#1 Tyndrum Gold,W19.00 / P4.80,6,,https://cdn.silks.racing.com/bb/149960.png
-Wagga Riverside R3,#1 Palladium,W1.40 / P1.05,2,,https://cdn.silks.racing.com/bb/16804.png
-Wagga Riverside R4,#3 Under Wraps,W6.50 / P2.30,10,,https://cdn.silks.racing.com/bb/115513.png
-Wagga Riverside R5,#7 Shezrushin,W3.10 / P1.40,2,,https://cdn.silks.racing.com/bb/19590.png
-Wagga Riverside R6,#1 Wallaby Jack,W6.00 / P2.10,8,,https://cdn.silks.racing.com/bb/16804.png
-Wagga Riverside R7,#3 Witch Of November,W3.20 / P1.50,2,,https://cdn.silks.racing.com/bb/84211.png
-bet365 Yarra Valley R1,#10 Valentina Girl,W3.50 / P1.90,WON,,https://cdn.silks.racing.com/bb/109510.png
-bet365 Yarra Valley R2,#5 Prestige Maddy,W5.00 / P2.25,3,,https://cdn.silks.racing.com/bb/207276.png
-bet365 Yarra Valley R3,#10 Xtra Black,W4.40 / P1.45,5,,https://cdn.silks.racing.com/bb/171555.png
-bet365 Yarra Valley R4,#1 Epic Centre,W6.50 / P2.05,7,,https://cdn.silks.racing.com/bb/203614.png
-bet365 Yarra Valley R5,#4 Paltinian,W2.80 / P1.40,9,,https://cdn.silks.racing.com/bb/208265.png
-bet365 Yarra Valley R6,#3 Silver Snow,W3.30 / P1.50,8,,https://cdn.silks.racing.com/bb/183723.png
-bet365 Yarra Valley R7,#5 Mythic,W17.00 / P4.20,6,,https://cdn.silks.racing.com/bb/37237.png
+Bunbury R1,#1 Wallenberg,W13.00 / P3.10,9,,https://cdn.silks.racing.com/bb/108161.png
+Bunbury R2,#9 Blue Tang,W3.90 / P1.70,WON,,https://cdn.silks.racing.com/bb/133606.png
+Bunbury R3,#2 Superrific,W1.85 / P1.14,5,,https://cdn.silks.racing.com/bb/87654.png
+Bunbury R4,#4 Bradbury's Moment,W5.50 / P1.75,4,,https://cdn.silks.racing.com/bb/14463.png
+Bunbury R5,#4 Luna Will Do,W2.00 / P1.18,4,,https://cdn.silks.racing.com/bb/18450.png
+Bunbury R6,#4 She's Capitana,W6.50 / P1.90,WON,,https://cdn.silks.racing.com/bb/8768.png
+Bunbury R7,#3 Rory's Revenge,W11.00 / P2.90,7,,https://cdn.silks.racing.com/bb/141763.png
+Bunbury R8,#5 Return Of The Mach,W3.50 / P1.55,4,,https://cdn.silks.racing.com/bb/8768.png
+Grafton R1,#2 Dipierdomenico,W8.50 / P2.38,,,https://cdn.silks.racing.com/bb/146346.png
+Grafton R2,#3 Poppy Day,W19.00 / P4.50,,,https://cdn.silks.racing.com/bb/47539.png
+Grafton R3,#7 Tomoyuki,W3.10 / P1.35,,,https://cdn.silks.racing.com/bb/208262.png
+Grafton R4,#4 Siva Tau,W3.30 / P1.55,,,https://cdn.silks.racing.com/bb/146346.png
+Grafton R5,#2 Star Of Winston,W4.00 / P1.50,,,https://cdn.silks.racing.com/bb/183816.png
+Grafton R6,#10 Copper Star,W6.50 / P2.40,,,https://cdn.silks.racing.com/bb/204016.png
+Grafton R7,#9 I Am Merida,W2.40 / P1.30,,,https://cdn.silks.racing.com/bb/56752.png
+Hobart R1,#4 Shines Discreetly,W9.50 / P3.20,4,,https://cdn.silks.racing.com/bb/136781.png
+Hobart R2,#2 Night People,W2.80 / P1.50,WON,,https://cdn.silks.racing.com/bb/149929.png
+Hobart R4,#1 Authorised Access,W2.05 / P1.22,WON,,https://cdn.silks.racing.com/bb/203294.png
+Hobart R5,#11 Taglow,W7.50 / P1.90,4,,https://cdn.silks.racing.com/bb/199662.png
+Hobart R6,#7 Wounded Eagle,W3.20 / P1.30,WON,,https://cdn.silks.racing.com/bb/210116.png
+Hobart R7,#5 Timely Needs,W8.00 / P2.20,7,,https://cdn.silks.racing.com/bb/203294.png
+Hobart R8,#1 Jammin Jimmy,W7.00 / P2.20,6,,https://cdn.silks.racing.com/bb/82649.png
+Hobart R9,#4 Paris Winds,W2.40 / P1.35,WON,,https://cdn.silks.racing.com/bb/163533.png
+Hobart R10,#2 Kion's Kingdom,W3.20 / P1.80,3,,https://cdn.silks.racing.com/bb/13768.png
+Newcastle R1,#6 Classy Go Go,W7.00 / P2.00,2,,https://cdn.silks.racing.com/bb/20952.png
+Newcastle R2,#5 Smashing Machine,W6.50 / P2.50,4,,https://cdn.silks.racing.com/bb/202484.png
+Newcastle R3,#5 Golden Princess,W1.90 / P1.16,3,,https://cdn.silks.racing.com/bb/152512.png
+Newcastle R4,#11 Flying Evidence,W3.80 / P1.40,2,,https://cdn.silks.racing.com/bb/129119.png
+Newcastle R5,#4 Incremental,W6.00 / P2.70,7,,https://cdn.silks.racing.com/bb/7507.png
+Newcastle R6,#6 Strike A Pose,W8.50 / P2.20,3,,https://cdn.silks.racing.com/bb/167808.png
+Newcastle R7,#9 Rockbarton Beach,W10.00 / P1.90,6,,https://cdn.silks.racing.com/bb/159795.png
+Warrnambool R1,#9 Stormin' Angel,W5.50 / P1.80,6,,https://cdn.silks.racing.com/bb/171673.png
+Warrnambool R2,#5 Niccotein,W6.50 / P2.10,2,,https://cdn.silks.racing.com/bb/172068.png
+Warrnambool R4,#11 Philharmonic,W17.00 / P4.20,8,,https://cdn.silks.racing.com/bb/151206.png
+Warrnambool R5,#9 Fuwari,W9.50 / P2.90,WON,,https://cdn.silks.racing.com/bb/208265.png
+Warrnambool R7,#5 Kid Dynamite,W6.00 / P2.00,6,,https://cdn.silks.racing.com/bb/74058.png
+bet365 Traralgon R1,#6 Zverev,W2.70 / P1.14,2,,https://cdn.silks.racing.com/bb/69817.png
+bet365 Traralgon R2,#3 Levrier,W2.70 / P1.50,3,,https://cdn.silks.racing.com/bb/184950.png
+bet365 Traralgon R3,#8 Fully Funded,W2.05 / P1.12,WON,,https://cdn.silks.racing.com/bb/52893.png
+bet365 Traralgon R4,#5 Zwasp,W14.00 / P2.60,9,,https://cdn.silks.racing.com/bb/120470.png
+bet365 Traralgon R6,#1 Razzo Rosso,W7.50 / P2.10,4,,https://cdn.silks.racing.com/bb/202807.png
+bet365 Traralgon R7,#8 Oceana Dream,W2.20 / P1.45,3,,https://cdn.silks.racing.com/bb/74955.png
+bet365 Traralgon R8,#5 Freshen,W2.80 / P1.35,7,,https://cdn.silks.racing.com/bb/17145.png
