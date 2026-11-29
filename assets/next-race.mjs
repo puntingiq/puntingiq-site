@@ -416,7 +416,7 @@ export function mountDashboard(root) {
       node("span", "nr-muted", "Ranked by model win probability"));
     picks.append(pickHeading);
     const tableHeader = node("div", "nr-table-head");
-    for (const text of ["Rank", "Runner / market rank", "Model win", "Published systems", "WIN price"]) {
+    for (const text of ["Rank", "Runner / market rank", "Model win", "Published systems", "WIN movement", "WIN price"]) {
       tableHeader.append(node("span", "", text));
     }
     picks.append(tableHeader);
@@ -445,9 +445,10 @@ export function mountDashboard(root) {
       if (runner.selections.length && runner.advised_prices?.win_odds) {
         prices.append(node("small", "nr-muted", `Morning WIN $${runner.advised_prices.win_odds.toFixed(2)}`));
       }
-      prices.append(renderPriceMovement(history, runner));
+      const movement = node("div", "nr-runner-movement");
+      movement.append(renderPriceMovement(history, runner));
       row.append(node("span", "nr-rank", String(index + 1).padStart(2, "0")), horse,
-        node("strong", "nr-probability", `${(runner.win_probability * 100).toFixed(1)}%`), systems, prices);
+        node("strong", "nr-probability", `${(runner.win_probability * 100).toFixed(1)}%`), systems, movement, prices);
       picks.append(row);
     });
     const others = view.runners.filter(runner => runner.selections.length &&
