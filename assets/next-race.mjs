@@ -186,6 +186,74 @@ export function raceCountdown(view, now = Date.now()) {
   return `${Math.floor(seconds / 60)}m ${seconds % 60}s`;
 }
 
+export function priceMovement(history, runner) {
+  if (!history || !runner.win?.bookmaker_key || !Array.isArray(history.runners)) return null;
+  const match = history.runners.find(item => item.number === runner.number && item.name_key === runner.name_key);
+  const book = match?.bookmakers.find(item => item.key === runner.win.bookmaker_key);
+  if (!book?.points?.length) return null;
+  const first = book.points[0].price;
+  const last = book.points[book.points.length - 1].price;
+  return { points: book.points, first, last, percent: (last / first - 1) * 100 };
+}
+
+export function priceMovementPath(points) {
+  if (points.length < 2) return "";
+  const times = points.map(point => Date.parse(point.at));
+  const prices = points.map(point => point.price);
+  const start = times[0], duration = Math.max(1, times[times.length - 1] - start);
+  const min = Math.min(...prices), range = Math.max(...prices) - min;
+  const x = index => 2 + 96 * (times[index] - start) / duration;
+  const y = index => range ? 30 - 26 * (prices[index] - min) / range : 17;
+  let path = `M ${x(0).toFixed(1)} ${y(0).toFixed(1)}`;
+  for (let i = 1; i < points.length; i++) path += ` H ${x(i).toFixed(1)} V ${y(i).toFixed(1)}`;
+  return path;
+}
+
+function renderPriceMovement(entry, runner) {
+  const box = node("div", "nr-movement");
+  if (!runner.win) {
+    box.append(node("small", "nr-muted", "WIN movement unavailable without a live quote"));
+    return box;
+  }
+  if (!entry || entry.state === "loading") {
+    box.append(node("small", "nr-muted", "Loading WIN movement…"));
+    return box;
+  }
+  if (entry.state === "error") {
+    box.append(node("small", "nr-muted", "WIN movement temporarily unavailable"));
+    return box;
+  }
+  const movement = priceMovement(entry.data, runner);
+  if (!movement) {
+    box.append(node("small", "nr-muted", `No recorded WIN history for ${runner.win.bookmaker}`));
+    return box;
+  }
+  const direction = movement.percent < -0.0001 ? "shortened" : movement.percent > 0.0001 ? "drifted" : "unchanged";
+  box.classList.add(`nr-movement-${direction}`);
+  const label = direction === "unchanged" ? "Unchanged" :
+    `${direction === "shortened" ? "Shortened" : "Drifted"} ${Math.abs(movement.percent).toFixed(1)}%`;
+  box.append(node("small", "nr-movement-label", `${runner.win.bookmaker} WIN · ${label}`));
+  const path = priceMovementPath(movement.points);
+  if (path) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 100 34");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", `${runner.win.bookmaker} WIN price ${label.toLowerCase()} from $${movement.first.toFixed(2)} to $${movement.last.toFixed(2)}`);
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    line.setAttribute("d", path);
+    line.setAttribute("fill", "none");
+    line.setAttribute("stroke", "currentColor");
+    line.setAttribute("stroke-width", "2");
+    svg.append(line);
+    box.append(svg);
+  }
+  const firstAt = time(movement.points[0].at, true);
+  const lastAt = time(movement.points[movement.points.length - 1].at, true);
+  box.append(node("small", "nr-muted", `First recorded $${movement.first.toFixed(2)} (${firstAt}) → last recorded $${movement.last.toFixed(2)} (${lastAt})`),
+    node("small", "nr-muted", `${movement.points.length === 1 ? "One recorded price · " : ""}History checked ${time(entry.data.fetched_at, true)}`));
+  return box;
+}
+
 async function loadJSON(url) {
   const response = await fetch(url, { credentials: "same-origin", cache: "no-store",
     headers: { Accept: "application/json" }, signal: AbortSignal.timeout(25000) });
@@ -200,6 +268,7 @@ async function loadJSON(url) {
 export function mountDashboard(root) {
   let daily = null, feed = null, loadedAt = 0, selectedId = null, dashboard = null;
   let refreshTimer, busy = false;
+  const histories = new Map();
   const status = root.querySelector(".nr-message");
   const content = root.querySelector(".nr-content");
   const select = root.querySelector(".nr-select");
@@ -274,6 +343,26 @@ export function mountDashboard(root) {
         "No upcoming Australian thoroughbred races are currently reported by PuntersEdge."));
       return;
     }
+    const historyId = view.live.id;
+    let history = histories.get(historyId);
+    if (!history || (history.state !== "loading" && Date.now() - history.requestedAt >= 300000)) {
+      history = { state: "loading", requestedAt: Date.now() };
+      histories.set(historyId, history);
+      const url = new URL("next-race-history.json", new URL(root.dataset.liveUrl, location.href));
+      url.searchParams.set("race", historyId);
+      loadJSON(url.href).then(data => {
+        if (data.race_id !== historyId || !Array.isArray(data.runners) ||
+            !Number.isFinite(Date.parse(data.fetched_at))) throw new Error("Invalid WIN price history");
+        history.state = "ready";
+        history.data = data;
+      }).catch(error => {
+        console.error("TrackIQ WIN price history:", error);
+        history.state = "error";
+      }).finally(() => {
+        const selected = dashboard?.races.find(race => race.id === selectedId);
+        if (selected?.live.id === historyId) renderSelected();
+      });
+    }
     const now = Date.now();
     const heading = node("div", "nr-race-heading");
     const details = node("div");
@@ -317,6 +406,7 @@ export function mountDashboard(root) {
         `Model ${(runner.win_probability * 100).toFixed(1)}% · TrackIQ rank #${view.modelRanks.get(runner.number)}`;
       tile.append(top, horse, node("p", "nr-market-profile", probability), badges(runner, overlap));
       if (!overlap) tile.append(node("small", "nr-muted", "Outside TrackIQ top four"));
+      tile.append(renderPriceMovement(history, runner));
       marketGrid.append(tile);
     });
     market.append(marketGrid);
@@ -355,6 +445,7 @@ export function mountDashboard(root) {
       if (runner.selections.length && runner.advised_prices?.win_odds) {
         prices.append(node("small", "nr-muted", `Morning WIN $${runner.advised_prices.win_odds.toFixed(2)}`));
       }
+      prices.append(renderPriceMovement(history, runner));
       row.append(node("span", "nr-rank", String(index + 1).padStart(2, "0")), horse,
         node("strong", "nr-probability", `${(runner.win_probability * 100).toFixed(1)}%`), systems, prices);
       picks.append(row);

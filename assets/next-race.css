@@ -81,6 +81,13 @@
 .nr-runner-systems>.nr-muted,.nr-runner-price small{display:block;font-size:10px}
 .nr-runner-price{text-align:right}
 .nr-runner-price .nr-price{font-size:21px}
+.nr-movement{margin-top:10px;padding-top:8px;border-top:1px solid #35465e;text-align:left}
+.nr-movement small{display:block;font-size:10px;line-height:1.45}
+.nr-movement-label{font-weight:700;color:#bdcfe7}
+.nr-movement svg{display:block;width:100%;max-width:145px;height:34px;margin:3px 0}
+.nr-movement-shortened svg,.nr-movement-shortened .nr-movement-label{color:#72dba5}
+.nr-movement-drifted svg,.nr-movement-drifted .nr-movement-label{color:#f18a86}
+.nr-movement-unchanged svg{color:#a6bad4}
 .nr-other-selections{padding:17px 24px;border-top:1px solid #293d57}
 .nr-other-selections summary{cursor:pointer;font-size:12px;color:#c1d6f1}
 .nr-other-selections>div{padding-top:12px}
