@@ -65,7 +65,7 @@ export function renderResult(cell, row, betting) {
   cell.append(cell.ownerDocument.createTextNode(resultText(row, betting)));
 }
 
-export function renderLateMail(cell, isLate) {
+export function renderLateMail(cell, isLate, imageUrl = "/assets/TrackIQ_Late_Mail.png") {
   const existing = cell.querySelector(".late-mail-badge");
   if (!isLate) {
     existing?.remove();
@@ -76,14 +76,12 @@ export function renderLateMail(cell, isLate) {
   badge.className = "late-mail-badge";
   badge.title = "Selection added after the morning email";
   const image = cell.ownerDocument.createElement("img");
-  image.src = "/assets/TrackIQ_Late_Mail.png";
-  image.alt = "";
+  image.src = imageUrl;
+  image.alt = "Late Mail";
   image.loading = "lazy";
-  image.width = 52;
-  image.height = 52;
-  const label = cell.ownerDocument.createElement("span");
-  label.textContent = "Late Mail";
-  badge.append(image, label);
+  image.width = 72;
+  image.height = 72;
+  badge.append(image);
   cell.append(badge);
 }
 
@@ -499,7 +497,7 @@ export function mountLiveResults(script) {
             row.cell.textContent = "Result identity needs review";
             continue;
           }
-          renderLateMail(row.runnerCell, result.publication_source === "website");
+          renderLateMail(row.runnerCell, result.publication_source === "website", script.dataset.lateMailImage);
           renderResult(row.cell, result, Boolean(section.product));
           row.cell.classList.toggle("live-result-loss", result?.profit_units < 0);
         }
