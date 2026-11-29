@@ -82,7 +82,9 @@ export function renderLateMail(cell, isLate, imageUrl = "/assets/TrackIQ_Late_Ma
   image.width = 72;
   image.height = 72;
   badge.append(image);
-  cell.append(badge);
+  const identity = cell.querySelector(".runner-identity");
+  if (!identity) throw new Error("Late Mail runner identity is missing");
+  identity.prepend(badge);
 }
 
 export function scoreQuaddieLeg(race, selections) {
