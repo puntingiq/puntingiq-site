@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T03:09:05",
+  "generated_at": "2026-12-01T03:08:12",
   "price_basis": "Published advised prices; final dividends are separate, deductions excluded",
   "products": [
     {
@@ -170,20 +170,20 @@
       "staking": "Flat 1u ($10) WIN",
       "record_label": "Prospective live record",
       "unit_based": true,
-      "bets": 66,
+      "bets": 67,
       "successes": 20,
-      "stake": 66.0,
+      "stake": 67.0,
       "returns": 69.05,
-      "profit": 3.05,
+      "profit": 2.05,
       "net_units": null,
-      "roi": 4.62,
-      "strike_rate": 30.3,
+      "roi": 3.06,
+      "strike_rate": 29.85,
       "first_date": "2026-09-06",
-      "last_date": "2026-11-29",
+      "last_date": "2026-11-30",
       "policy_start_date": "2026-09-06",
-      "average_odds": 3.36,
+      "average_odds": 3.38,
       "peak_drawdown": 9.9,
-      "current_losing_run": 1,
+      "current_losing_run": 2,
       "download_path": "reports/latest/founders_premium_live_results.csv"
     }
   ]
