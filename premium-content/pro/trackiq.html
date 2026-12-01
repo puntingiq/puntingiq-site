@@ -159,6 +159,74 @@
     </section>
 
 
+
+<style>
+.hp-panel{margin:36px 0;border:1px solid #38516d;border-radius:16px;background:linear-gradient(140deg,#17283f,#0e1929 75%);overflow:hidden;color:#edf3ff}
+.hp-header,.hp-content{padding:22px 24px}.hp-header h2{margin:4px 0;font-size:26px}.hp-header p,.hp-note{color:#a6bad2;font-size:12px;line-height:1.6}
+.hp-eyebrow{color:#8ebeff;font-size:10px;letter-spacing:1px;text-transform:uppercase}.hp-controls{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 24px 18px}
+.hp-controls div{display:flex;gap:6px;flex-wrap:wrap}.hp-controls button{font:inherit;font-size:12px;color:#c5d5e9;border:1px solid #3b506b;border-radius:8px;padding:9px 13px;background:#142237;cursor:pointer}
+.hp-controls button[aria-pressed=true]{background:#234565;border-color:#76b8ef;color:white}.hp-controls button:focus-visible{outline:3px solid #8cc8ff;outline-offset:3px}
+.hp-content{border-top:1px solid #2d4058}.hp-content h3{margin:0 0 4px;font-size:17px}.hp-content p{margin:0 0 16px}.hp-ladder{display:grid;gap:10px}
+.hp-row{display:grid;grid-template-columns:30px minmax(110px,1.4fr) repeat(4,minmax(75px,1fr));gap:12px;align-items:center;padding:15px 16px;border:1px solid #31465f;border-radius:10px;background:#14243a}
+.hp-track{grid-template-columns:30px minmax(110px,1.4fr) repeat(3,minmax(75px,1fr))}.hp-rank{color:#b8d7f9;font-weight:700}.hp-name{font-weight:700}.hp-value strong{font-size:16px}.hp-row small{display:block;color:#a6bad2;font-size:10px;font-weight:400}
+.hp-table-wrap{overflow-x:auto}.hp-table{width:100%;min-width:630px;border-collapse:collapse;font-size:13px}.hp-table th,.hp-table td{padding:12px;border-bottom:1px solid #31465f;text-align:left}.hp-table th{color:#a6bad2;font-size:10px;text-transform:uppercase}.hp-positive{color:#80d9ac}
+.hp-panel [hidden]{display:none!important}.hp-panel details{padding:15px 24px;border-top:1px solid #2d4058;color:#a6bad2;font-size:12px}.hp-panel summary{cursor:pointer;color:#d0e4fc}
+@media(max-width:700px){.hp-header,.hp-content{padding:18px 16px}.hp-controls{padding:0 16px 16px}.hp-row,.hp-track{grid-template-columns:30px minmax(0,1fr) repeat(2,minmax(65px,1fr));gap:10px}.hp-value strong{font-size:14px}}
+@media(max-width:390px){.hp-row,.hp-track{grid-template-columns:30px repeat(2,minmax(0,1fr))}.hp-name{grid-column:span 2}}
+</style>
+
+<section class="hp-panel" aria-label="Historical Performance">
+  <div class="hp-header"><span class="hp-eyebrow">TrackIQ insights</span><h2>Historical Performance</h2>
+    <p>Historical results through 30 November 2026. Past results are context, not a forecast.</p></div>
+  <div class="hp-controls">
+    <div><button type="button" data-hp-view="days" aria-pressed="true">Best Betting Days</button>
+      <button type="button" data-hp-view="tracks" aria-pressed="false">Today's Track Performance</button></div>
+    <div><button type="button" data-hp-layout="ladder" aria-pressed="true">Ladder</button>
+      <button type="button" data-hp-layout="table" aria-pressed="false">Table</button></div>
+  </div>
+  <div class="hp-content" data-hp-content="days">
+    <h3>Best Betting Days</h3><p class="hp-note">Betting-product ROI; minimum 15 wagers per weekday.</p>
+    <div class="hp-ladder" data-hp-format="ladder"><div class="hp-row"><span class="hp-rank">1</span><div class="hp-name">Monday<small>39 wagers</small></div><div class="hp-value"><strong class="hp-positive">+100.6%</strong><small>Product ROI</small></div><div class="hp-value"><strong class="hp-positive">+52.3</strong><small>Net units</small></div><div class="hp-value"><strong>51.6%</strong><small>WIN strike rate</small></div><div class="hp-value"><strong>75.0%</strong><small>PLACE strike rate</small></div></div><div class="hp-row"><span class="hp-rank">2</span><div class="hp-name">Sunday<small>78 wagers</small></div><div class="hp-value"><strong class="hp-positive">+42.2%</strong><small>Product ROI</small></div><div class="hp-value"><strong class="hp-positive">+52.7</strong><small>Net units</small></div><div class="hp-value"><strong>41.0%</strong><small>WIN strike rate</small></div><div class="hp-value"><strong>52.9%</strong><small>PLACE strike rate</small></div></div><div class="hp-row"><span class="hp-rank">3</span><div class="hp-name">Thursday<small>47 wagers</small></div><div class="hp-value"><strong class="hp-positive">+16.1%</strong><small>Product ROI</small></div><div class="hp-value"><strong class="hp-positive">+14.7</strong><small>Net units</small></div><div class="hp-value"><strong>46.9%</strong><small>WIN strike rate</small></div><div class="hp-value"><strong>73.3%</strong><small>PLACE strike rate</small></div></div><div class="hp-row"><span class="hp-rank">4</span><div class="hp-name">Friday<small>87 wagers</small></div><div class="hp-value"><strong class="hp-positive">+12.8%</strong><small>Product ROI</small></div><div class="hp-value"><strong class="hp-positive">+19.8</strong><small>Net units</small></div><div class="hp-value"><strong>44.6%</strong><small>WIN strike rate</small></div><div class="hp-value"><strong>68.2%</strong><small>PLACE strike rate</small></div></div><div class="hp-row"><span class="hp-rank">5</span><div class="hp-name">Saturday<small>239 wagers</small></div><div class="hp-value"><strong class="hp-positive">+3.2%</strong><small>Product ROI</small></div><div class="hp-value"><strong class="hp-positive">+13.1</strong><small>Net units</small></div><div class="hp-value"><strong>34.7%</strong><small>WIN strike rate</small></div><div class="hp-value"><strong>65.2%</strong><small>PLACE strike rate</small></div></div></div>
+    <div class="hp-table-wrap" data-hp-format="table" hidden><table class="hp-table"><thead><tr>
+      <th>Day</th><th>Wagers</th><th>ROI</th><th>Net units</th><th>WIN rate</th><th>PLACE rate</th>
+      </tr></thead><tbody><tr><td>1. Monday</td><td>39</td><td class="hp-positive">+100.6%</td><td class="hp-positive">+52.3</td><td>51.6%</td><td>75.0%</td></tr><tr><td>2. Sunday</td><td>78</td><td class="hp-positive">+42.2%</td><td class="hp-positive">+52.7</td><td>41.0%</td><td>52.9%</td></tr><tr><td>3. Thursday</td><td>47</td><td class="hp-positive">+16.1%</td><td class="hp-positive">+14.7</td><td>46.9%</td><td>73.3%</td></tr><tr><td>4. Friday</td><td>87</td><td class="hp-positive">+12.8%</td><td class="hp-positive">+19.8</td><td>44.6%</td><td>68.2%</td></tr><tr><td>5. Saturday</td><td>239</td><td class="hp-positive">+3.2%</td><td class="hp-positive">+13.1</td><td>34.7%</td><td>65.2%</td></tr></tbody></table></div>
+    <p class="hp-note">613 settled, priced WIN and PLACE wagers across all weekdays. Excluded unpriced market wagers: 1.</p>
+  </div>
+  <div class="hp-content" data-hp-content="tracks" hidden>
+    <h3>Today's Track Performance</h3><p class="hp-note">Historical model Top Picks, not betting-product ROI.
+      Overall model Top Pick win benchmark: 26.8%.</p>
+    <div class="hp-ladder" data-hp-format="ladder"><div class="hp-row hp-track"><span class="hp-rank">1</span><div class="hp-name">Mackay<small>30 wins from 98 settled picks</small></div><div class="hp-value"><strong>30.6%</strong><small>Win rate</small></div><div class="hp-value"><strong>70.4%</strong><small>Top-three finish rate</small></div><div class="hp-value"><strong class="hp-positive">+3.8 pp</strong><small>vs benchmark</small></div></div><div class="hp-row hp-track"><span class="hp-rank">2</span><div class="hp-name">Taree<small>26 wins from 89 settled picks</small></div><div class="hp-value"><strong>29.2%</strong><small>Win rate</small></div><div class="hp-value"><strong>50.6%</strong><small>Top-three finish rate</small></div><div class="hp-value"><strong class="hp-positive">+2.4 pp</strong><small>vs benchmark</small></div></div><div class="hp-row hp-track"><span class="hp-rank">3</span><div class="hp-name">Bendigo<small>31 wins from 109 settled picks</small></div><div class="hp-value"><strong>28.4%</strong><small>Win rate</small></div><div class="hp-value"><strong>56.9%</strong><small>Top-three finish rate</small></div><div class="hp-value"><strong class="hp-positive">+1.6 pp</strong><small>vs benchmark</small></div></div><div class="hp-row hp-track"><span class="hp-rank">4</span><div class="hp-name">Narromine<small>4 wins from 26 settled picks</small></div><div class="hp-value"><strong>15.4%</strong><small>Win rate</small></div><div class="hp-value"><strong>42.3%</strong><small>Top-three finish rate</small></div><div class="hp-value"><strong>-11.4 pp</strong><small>vs benchmark</small></div></div></div>
+    <div class="hp-table-wrap" data-hp-format="table" hidden><table class="hp-table"><thead><tr>
+      <th>Track</th><th>Wins / picks</th><th>Win rate</th><th>Top-three rate</th><th>vs benchmark</th>
+      </tr></thead><tbody><tr><td>1. Mackay</td><td>30 / 98</td><td>30.6%</td><td>70.4%</td><td class="hp-positive">+3.8 pp</td></tr><tr><td>2. Taree</td><td>26 / 89</td><td>29.2%</td><td>50.6%</td><td class="hp-positive">+2.4 pp</td></tr><tr><td>3. Bendigo</td><td>31 / 109</td><td>28.4%</td><td>56.9%</td><td class="hp-positive">+1.6 pp</td></tr><tr><td>4. Narromine</td><td>4 / 26</td><td>15.4%</td><td>42.3%</td><td>-11.4 pp</td></tr></tbody></table></div>
+    <p class="hp-note">Model Top Picks may differ from published Race-by-Race Summary selections.
+      A top-three finish is not necessarily a paid place. Small samples may be less reliable.</p>
+  </div>
+  <details><summary>How to read these figures</summary><p>Best Betting Days includes Best Bets, System Bets,
+    Trophy Horses, Elite Winners, Value Edge, Value Hunt, Top Picks and Founder's Premium. Duplicate horse/market wagers are counted once at
+    the highest recommended stake; each-way bets count as separate WIN and PLACE wagers. Track Performance
+    measures historical model Top Pick accuracy and is a different measure.</p></details>
+</section>
+
+<script>
+document.querySelectorAll('.hp-panel').forEach(function(panel){
+  panel.querySelectorAll('[data-hp-view]').forEach(function(button){
+    button.addEventListener('click',function(){
+      panel.querySelectorAll('[data-hp-view]').forEach(function(item){item.setAttribute('aria-pressed',String(item===button));});
+      panel.querySelectorAll('[data-hp-content]').forEach(function(item){item.hidden=item.dataset.hpContent!==button.dataset.hpView;});
+    });
+  });
+  panel.querySelectorAll('[data-hp-layout]').forEach(function(button){
+    button.addEventListener('click',function(){
+      panel.querySelectorAll('[data-hp-layout]').forEach(function(item){item.setAttribute('aria-pressed',String(item===button));});
+      panel.querySelectorAll('[data-hp-format]').forEach(function(item){item.hidden=item.dataset.hpFormat!==button.dataset.hpLayout;});
+    });
+  });
+});
+</script>
+
+
+
     <div id="trackiq-hot-tracks" aria-label="TrackIQ Hot Track alerts" hidden></div>
     <div id="trackiq-hot-systems" aria-label="Hot betting system alerts" hidden></div>
     <section id="next-race-dashboard" class="nr-dashboard" aria-label="TrackIQ Next Race"
