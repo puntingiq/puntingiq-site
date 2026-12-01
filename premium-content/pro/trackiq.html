@@ -162,22 +162,32 @@
 
 <style>
 .hp-panel{margin:36px 0;border:1px solid #38516d;border-radius:16px;background:linear-gradient(140deg,#17283f,#0e1929 75%);overflow:hidden;color:#edf3ff}
-.hp-header,.hp-content{padding:22px 24px}.hp-header h2{margin:4px 0;font-size:26px}.hp-header p,.hp-note{color:#a6bad2;font-size:12px;line-height:1.6}
+.hp-header,.hp-content{padding:22px 24px}.hp-header h2{margin:4px 0;font-size:26px}.hp-header p,.hp-header .hp-intro,.hp-note{color:#a6bad2;font-size:12px;line-height:1.6}
 .hp-eyebrow{color:#8ebeff;font-size:10px;letter-spacing:1px;text-transform:uppercase}.hp-controls{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 24px 18px}
 .hp-controls div{display:flex;gap:6px;flex-wrap:wrap}.hp-controls button{font:inherit;font-size:12px;color:#c5d5e9;border:1px solid #3b506b;border-radius:8px;padding:9px 13px;background:#142237;cursor:pointer}
 .hp-controls button[aria-pressed=true]{background:#234565;border-color:#76b8ef;color:white}.hp-controls button:focus-visible{outline:3px solid #8cc8ff;outline-offset:3px}
 .hp-content{border-top:1px solid #2d4058}.hp-content h3{margin:0 0 4px;font-size:17px}.hp-content p{margin:0 0 16px}.hp-ladder{display:grid;gap:10px}
 .hp-row{display:grid;grid-template-columns:30px minmax(110px,1.4fr) repeat(4,minmax(75px,1fr));gap:12px;align-items:center;padding:15px 16px;border:1px solid #31465f;border-radius:10px;background:#14243a}
 .hp-track{grid-template-columns:30px minmax(110px,1.4fr) repeat(3,minmax(75px,1fr))}.hp-rank{color:#b8d7f9;font-weight:700}.hp-name{font-weight:700}.hp-value strong{font-size:16px}.hp-row small{display:block;color:#a6bad2;font-size:10px;font-weight:400}
+.hp-value{min-width:0}
 .hp-table-wrap{overflow-x:auto}.hp-table{width:100%;min-width:630px;border-collapse:collapse;font-size:13px}.hp-table th,.hp-table td{padding:12px;border-bottom:1px solid #31465f;text-align:left}.hp-table th{color:#a6bad2;font-size:10px;text-transform:uppercase}.hp-positive{color:#80d9ac}
 .hp-panel [hidden]{display:none!important}.hp-panel details{padding:15px 24px;border-top:1px solid #2d4058;color:#a6bad2;font-size:12px}.hp-panel summary{cursor:pointer;color:#d0e4fc}
-@media(max-width:700px){.hp-header,.hp-content{padding:18px 16px}.hp-controls{padding:0 16px 16px}.hp-row,.hp-track{grid-template-columns:30px minmax(0,1fr) repeat(2,minmax(65px,1fr));gap:10px}.hp-value strong{font-size:14px}}
-@media(max-width:390px){.hp-row,.hp-track{grid-template-columns:30px repeat(2,minmax(0,1fr))}.hp-name{grid-column:span 2}}
+.hp-panel>summary{position:relative;padding-right:56px;list-style:none}.hp-panel>summary::-webkit-details-marker{display:none}.hp-panel>summary:focus-visible{outline:3px solid #8cc8ff;outline-offset:-3px}
+.hp-panel>summary:after{position:absolute;top:24px;right:24px;content:"+";font-size:24px;color:#8ebeff}.hp-panel[open]>summary:after{content:"−"}
+@media(max-width:700px){
+  .hp-header,.hp-content{padding:18px 16px}.hp-controls{padding:0 16px 16px}
+  .hp-row,.hp-track{grid-template-columns:30px repeat(2,minmax(0,1fr));gap:10px}
+  .hp-rank{grid-column:1;grid-row:1}.hp-name{grid-column:2/-1;grid-row:1;min-width:0}
+  .hp-value strong{font-size:14px}
+  .hp-value:nth-child(3){grid-column:2;grid-row:2}.hp-value:nth-child(4){grid-column:3;grid-row:2}
+  .hp-value:nth-child(5){grid-column:2;grid-row:3}.hp-value:nth-child(6){grid-column:3;grid-row:3}
+}
 </style>
 
-<section class="hp-panel" aria-label="Historical Performance">
-  <div class="hp-header"><span class="hp-eyebrow">TrackIQ insights</span><h2>Historical Performance</h2>
-    <p>Historical results through 30 November 2026. Past results are context, not a forecast.</p></div>
+<details class="hp-panel" aria-label="Historical Performance">
+  <summary class="hp-header"><span class="hp-eyebrow">TrackIQ insights</span><h2>Historical Performance</h2>
+    <span class="hp-intro">Historical results through 30 November 2026. Past results are context, not a forecast.</span>
+  </summary>
   <div class="hp-controls">
     <div><button type="button" data-hp-view="days" aria-pressed="true">Best Betting Days</button>
       <button type="button" data-hp-view="tracks" aria-pressed="false">Today's Track Performance</button></div>
@@ -206,7 +216,7 @@
     Trophy Horses, Elite Winners, Value Edge, Value Hunt, Top Picks and Founder's Premium. Duplicate horse/market wagers are counted once at
     the highest recommended stake; each-way bets count as separate WIN and PLACE wagers. Track Performance
     measures historical model Top Pick accuracy and is a different measure.</p></details>
-</section>
+</details>
 
 <script>
 document.querySelectorAll('.hp-panel').forEach(function(panel){
