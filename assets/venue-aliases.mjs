@@ -22,8 +22,10 @@ export const VENUE_DATA = JSON.parse(`{
     "alicesprings": "pioneerpark",
     "fanniebay": "darwin",
     "parkkilmore": "kilmore",
+    "picklebetparkgatton": "gatton",
     "picklebetparkwodonga": "wodonga",
-    "parkwodonga": "wodonga"
+    "parkwodonga": "wodonga",
+    "randwickkensington": "kensington"
   },
   "families": {
     "sandownhillside": "sandown",
