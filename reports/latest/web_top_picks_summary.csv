@@ -1,38 +1,16 @@
 race,runner,odds,result,tier,silk_url
-Armidale R1,#2 Jason Darren,W3.10 / P1.65,4,,https://cdn.silks.racing.com/bb/202454.png
-Armidale R2,#3 Burning Ambition,W2.70 / P1.60,2,,https://cdn.silks.racing.com/bb/69687.png
-Armidale R3,#4 Albert's Pick,W4.00 / P1.65,4,,https://cdn.silks.racing.com/bb/160019.png
-Armidale R4,#1 Diacceto,W2.25 / P1.25,4,,https://cdn.silks.racing.com/bb/196881.png
-Armidale R5,#11 Yasena,W2.60 / P1.26,2,,https://cdn.silks.racing.com/bb/58675.png
-Armidale R6,#2 The Dux Nuts,W1.80 / P1.16,2,,https://cdn.silks.racing.com/bb/201229.png
-Armidale R7,#7 Wild Romeo,W7.50 / P2.15,6,,https://cdn.silks.racing.com/bb/180932.png
-Hawkesbury R1,#8 Volcanic Activity,W6.00 / P1.36,2,,https://cdn.silks.racing.com/bb/203343.png
-Hawkesbury R2,#2 Impuriteze,W2.70 / P1.85,WON,,https://cdn.silks.racing.com/bb/178159.png
-Hawkesbury R3,#1 Matima,W3.60 / P1.90,4,,https://cdn.silks.racing.com/bb/178159.png
-Hawkesbury R4,#12 Machrihanish,W3.00 / P1.45,WON,,https://cdn.silks.racing.com/bb/193664.png
-Hawkesbury R5,#5 Prince Of Thunder,W1.55 / P1.16,2,,https://cdn.silks.racing.com/bb/205805.png
-Hawkesbury R6,#7 Piperita,W3.70 / P1.65,5,,https://cdn.silks.racing.com/bb/15159.png
-Hawkesbury R7,#5 Kosrae,W3.30 / P1.85,WON,,https://cdn.silks.racing.com/bb/192420.png
-Picklebet Park Werribee R1,#13 Tricky Miss,W21.00 / P3.80,8,,https://cdn.silks.racing.com/bb/187313.png
-Picklebet Park Werribee R2,#15 On A Profit,W27.00 / P4.20,5,,https://cdn.silks.racing.com/bb/136297.png
-Picklebet Park Werribee R3,#12 Via Theresa,W2.35 / P1.20,WON,,https://cdn.silks.racing.com/bb/728.png
-Picklebet Park Werribee R4,#5 Princess Toro,W2.80 / P1.60,5,,https://cdn.silks.racing.com/bb/174955.png
-Picklebet Park Werribee R5,#12 Thankful Smile,W1.50 / P1.07,WON,,https://cdn.silks.racing.com/bb/184967.png
-Picklebet Park Werribee R6,#3 Interest Point,W4.80 / P1.85,WON,,https://cdn.silks.racing.com/bb/183020.png
-Picklebet Park Werribee R7,#3 Buccleuch,W1.65 / P1.09,3,,https://cdn.silks.racing.com/bb/216.png
-Picklebet Park Werribee R8,#9 Princess Geisha,W9.50 / P2.60,4,,https://cdn.silks.racing.com/bb/196287.png
-Pinjarra Park R1,#9 Star Seed,W4.40 / P1.85,11,,https://cdn.silks.racing.com/bb/194935.png
-Pinjarra Park R2,#7 Kazzamatazz,W5.00 / P1.95,9,,https://cdn.silks.racing.com/bb/74121.png
-Pinjarra Park R3,#5 Octothorpe,W2.80 / P1.35,5,,https://cdn.silks.racing.com/bb/163066.png
-Pinjarra Park R4,#8 Our Spiceman,W2.80 / P1.45,WON,,https://cdn.silks.racing.com/bb/14023.png
-Pinjarra Park R5,#11 Raptor Not,W8.00 / P2.70,4,,https://cdn.silks.racing.com/bb/8768.png
-Pinjarra Park R6,#3 Ihtsaking,W20.00 / P3.50,4,,https://cdn.silks.racing.com/bb/8768.png
-Pinjarra Park R7,#9 Von Rommel,W7.00 / P2.25,2,,https://cdn.silks.racing.com/bb/8847.png
-Pinjarra Park R8,#1 Quokka Rocka,W2.00 / P1.16,WON,,https://cdn.silks.racing.com/bb/74121.png
-Rockhampton R1,#2 Bowling Harry,W6.50 / P2.00,WON,,https://cdn.silks.racing.com/bb/147165.png
-Rockhampton R2,#3 Margery,W3.30 / P1.30,2,,https://cdn.silks.racing.com/bb/205977.png
-Rockhampton R3,#2 Lim's Teide,W1.70 / P1.22,WON,,https://cdn.silks.racing.com/bb/204131.png
-Rockhampton R4,#6 Hooroo,W1.30 / P1.07,WON,,https://cdn.silks.racing.com/bb/176597.png
-Rockhampton R5,#2 Gathers No Stone,W2.25 / P1.22,WON,,https://cdn.silks.racing.com/bb/169749.png
-Rockhampton R6,#3 King's Duty,W4.40 / P1.60,4,,https://cdn.silks.racing.com/bb/193054.png
-Rockhampton R7,#9 Pride Of Savabella,W46.00 / P9.50,5,,https://cdn.silks.racing.com/bb/111927.png
+Tuncurry R1,#3 Kurithea,W1.90 / P1.30,5,,https://cdn.silks.racing.com/bb/7266.png
+Tuncurry R2,#5 Sneaky,W3.50 / P1.28,3,,https://cdn.silks.racing.com/bb/210807.png
+Tuncurry R3,#1 Ghost Walker,W6.50 / P2.60,3,,https://cdn.silks.racing.com/bb/1243.png
+Tuncurry R4,#3 Busy Bee,W8.50 / P2.40,6,,https://cdn.silks.racing.com/bb/2506.png
+Tuncurry R5,#3 Dubalene,W2.60 / P1.35,4,,https://cdn.silks.racing.com/bb/199855.png
+Tuncurry R6,#11 Whoopi Do,W6.50 / P1.62,2,,https://cdn.silks.racing.com/bb/165492.png
+Tuncurry R7,#6 Oakfield Mercury,W9.50 / P2.70,7,,https://cdn.silks.racing.com/bb/160913.png
+bet365 Hamilton R1,#10 Victimised,W7.00 / P1.95,2,,https://cdn.silks.racing.com/bb/44241.png
+bet365 Hamilton R2,#6 Pare Brise,W2.60 / P1.30,WON,,https://cdn.silks.racing.com/bb/178256.png
+bet365 Hamilton R3,#10 Vellure,W1.60 / P1.10,2,,https://cdn.silks.racing.com/bb/200168.png
+bet365 Hamilton R4,#4 Crackerofanight,W8.50 / P2.70,13,,https://cdn.silks.racing.com/bb/199216.png
+bet365 Hamilton R5,#6 The Cellist,W3.90 / P1.50,3,,https://cdn.silks.racing.com/bb/29158.png
+bet365 Hamilton R6,#7 Last Raider,W17.00 / P4.80,10,,https://cdn.silks.racing.com/bb/103186.png
+bet365 Hamilton R7,#3 Abby's Crossword,W8.50 / P2.50,4,,https://cdn.silks.racing.com/bb/2829.png
+bet365 Hamilton R8,#1 Big Vee,W4.40 / P1.85,12,,https://cdn.silks.racing.com/bb/20505.png
