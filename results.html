@@ -211,7 +211,13 @@
     </section>
     <!-- RESULTS_DYNAMIC_START -->
 <h1>PuntingIQ Results</h1>
-    <div class="results-meta">Generated: 2026-12-07 03:07:38</div>
+    <div class="results-meta">Generated: 2026-12-07 13:44:18</div>
+    <details class="historical-emails">
+        <summary>Historical Email Tips</summary>
+        <p>Original tipping sheets are available at least 48 hours after sending, once racing is settled. The archive shows the last 30 days.</p>
+        <div id="historical-emails-list" aria-live="polite">Open to load the archive.</div>
+    </details>
+    <script type="module" src="assets/historical-emails.mjs"></script>
         
         <section class="recorded-performance" aria-labelledby="recorded-performance-title">
             <div class="recorded-performance-header">
@@ -426,6 +432,16 @@
         </div>
 
     <style>
+    .historical-emails {
+        margin: 22px 0;
+        padding: 18px;
+        border: 1px solid #253247;
+        border-radius: 12px;
+        background: #0b1018;
+    }
+    .historical-emails summary { cursor: pointer; color: #c9d8ff; font-weight: 700; }
+    .historical-emails p { color: #a5b0c5; }
+    .historical-emails a { color: #82b4ff; }
     .recorded-performance {
         margin: 28px 0 42px;
     }
