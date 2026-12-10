@@ -87,6 +87,15 @@ export function renderLateMail(cell, isLate, imageUrl = "/assets/TrackIQ_Late_Ma
   identity.prepend(badge);
 }
 
+export function renderScratchedSelection(row, systemBet = false) {
+  row.dataset.scratched = "true";
+  row.cells[row.cells.length - 1].textContent = "Scratched / no bet";
+  if (systemBet) {
+    row.cells[4].textContent = "SCRATCHED";
+    row.cells[5].textContent = "Scratched / no bet";
+  }
+}
+
 export function scoreQuaddieLeg(race, selections) {
   if (!race) throw new Error("Quaddie race is not covered by the verified daily results");
   if (race.status !== "final") return { status: race.status, winning_numbers: [] };
@@ -251,7 +260,11 @@ export function validateLiveResults(data, expectedDate, now = Date.now()) {
         system.pending < 0 || !Number.isInteger(system.interim) || system.interim < 0 ||
         !Array.isArray(system.rows)) throw new Error("Incomplete live result totals");
   }
-  for (const row of [...data.summaries, ...Object.values(data.systems).flatMap(system => system.rows)]) {
+  if (data.scratchings !== undefined && !Array.isArray(data.scratchings)) {
+    throw new Error("Invalid live scratching list");
+  }
+  for (const row of [...data.summaries, ...(data.scratchings || []),
+    ...Object.values(data.systems).flatMap(system => system.rows)]) {
     if (!row || typeof row.venue !== "string" || !row.venue || !Number.isInteger(row.number) ||
         row.number < 1 || !Number.isInteger(row.runner_number) || row.runner_number < 1 ||
         typeof row.horse !== "string" || !row.horse || typeof row.label !== "string" ||
@@ -441,11 +454,13 @@ export function mountLiveResults(script) {
         cell.className = "live-result-cell";
         cell.textContent = "Pending";
         row.append(cell);
+        if (row.dataset.scratched === "true") renderScratchedSelection(row, product === "System Bets");
         rows.push({ venue: race[1], number: Number(race[2]), runnerNumber: Number(runner[1]),
-          horse: runner[2].trim(), runnerCell: row.cells[1], cell });
+          horse: runner[2].trim(), runnerCell: row.cells[1], element: row, cell });
       }
     }
-    sections.push({ product, net, status, rows });
+    sections.push({ product, net, status, rows, count: section.querySelector(".section-h .tag"),
+      summaryCount: document.querySelector(`a[href="#${id}"] .v`) });
   }
   const quaddieRows = [...document.querySelectorAll("tr[data-quaddie-venue]")];
   const quaddieStatuses = [...new Set(quaddieRows.map(row => row.closest("section")))].map(section => {
@@ -493,6 +508,16 @@ export function mountLiveResults(script) {
         for (const row of section.rows) {
           const result = reported.find(item => item.venue === row.venue && item.number === row.number &&
             item.runner_number === row.runnerNumber && item.horse === row.horse);
+          const scratched = row.element.dataset.scratched === "true" ||
+            data.scratchings?.some(item => item.venue === row.venue && item.number === row.number &&
+              item.runner_number === row.runnerNumber && item.horse === row.horse) ||
+            (result?.status === "refunded" && result.label.startsWith("Scratched"));
+          if (scratched) {
+            renderLateMail(row.runnerCell, false);
+            renderScratchedSelection(row.element, section.product === "System Bets");
+            row.cell.classList.remove("live-result-loss");
+            continue;
+          }
           if (!result) {
             console.error("Live result row does not match the published selection:", row.venue, row.number, row.horse);
             renderLateMail(row.runnerCell, false);
@@ -502,6 +527,12 @@ export function mountLiveResults(script) {
           renderLateMail(row.runnerCell, result.publication_source === "website", script.dataset.lateMailImage);
           renderResult(row.cell, result, Boolean(section.product));
           row.cell.classList.toggle("live-result-loss", result?.profit_units < 0);
+        }
+        if (section.product && section.count &&
+            section.rows.some(row => row.element.dataset.scratched === "true")) {
+          const active = section.rows.filter(row => row.element.dataset.scratched !== "true").length;
+          section.count.textContent = `${active} ${active === 1 ? "runner" : "runners"}`;
+          if (section.summaryCount) section.summaryCount.textContent = String(active);
         }
       }
       for (const status of quaddieStatuses) status.textContent = delayed ?
