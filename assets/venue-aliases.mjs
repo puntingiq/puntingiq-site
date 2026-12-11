@@ -28,6 +28,8 @@ export const VENUE_DATA = JSON.parse(`{
     "thomasfarmsrcmurraybridge": "murraybridge",
     "pinjarrapark": "pinjarra",
     "parkwodonga": "wodonga",
+    "royalrandwick": "randwick",
+    "palmerbetmackay": "mackay",
     "randwickkensington": "kensington",
     "mtbarker": "mountbarker"
   },
