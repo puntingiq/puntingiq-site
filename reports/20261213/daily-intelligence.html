@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PuntingIQ – Daily Intelligence Brief (2026-12-13)</title>
+    <style>
+    :root {
+      --bg: #0b0f19;
+      --card: rgba(255,255,255,0.06);
+      --card2: rgba(255,255,255,0.10);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.70);
+      --line: rgba(255,255,255,0.14);
+      --accent: #6ee7ff;
+      --accent2: #a78bfa;
+      --good: #34d399;
+      --warn: #fbbf24;
+      --bad: #fb7185;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: radial-gradient(1200px 600px at 20% 0%, rgba(110,231,255,0.16), transparent 55%), radial-gradient(1000px 500px at 80% 20%, rgba(167,139,250,0.14), transparent 55%), var(--bg); color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 22px 16px 40px; }
+    .hero { display:flex; gap:16px; flex-direction: column; align-items: center; text-align:center; }
+    .banner { width:100%; max-width: 980px; border-radius: 18px; overflow:hidden; box-shadow: 0 14px 40px rgba(0,0,0,0.40); border: 1px solid var(--line); }
+    .banner img { width:100%; display:block; }
+    .title { margin: 14px 0 0; font-size: 30px; letter-spacing: 0.5px; }
+    .subtitle { margin: 6px 0 0; font-size: 16px; color: var(--muted); }
+    .meta { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+    .grid { display:grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 18px; width: 100%; }
+    .pill { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 10px 10px; min-height: 56px; display:flex; flex-direction:column; justify-content:center; }
+    .pill .k { font-size: 11px; color: var(--muted); letter-spacing: 0.4px; text-transform: uppercase; }
+    .pill .v { font-size: 18px; font-weight: 700; margin-top: 2px; }
+
+    @media (max-width: 920px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 520px) { .grid { grid-template-columns: repeat(2, 1fr); } .title { font-size: 24px; } }
+
+    .section { margin-top: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow:hidden; box-shadow: 0 10px 35px rgba(0,0,0,0.25); }
+    .section-h { padding: 16px 16px 10px; border-bottom: 1px solid var(--line); display:flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .section-h h2 { margin:0; font-size: 16px; letter-spacing: 0.3px; }
+    .section-h p { margin: 4px 0 0; color: var(--muted); font-size: 13px; max-width: 820px; }
+    .tag { font-size: 12px; padding: 6px 10px; border-radius: 999px; background: rgba(110,231,255,0.12); border: 1px solid rgba(110,231,255,0.35); color: var(--text); }
+
+    .content { padding: 14px 16px 18px; }
+
+    .table-wrap { overflow-x:auto; border-radius: 16px; border: 1px solid var(--line); }
+    table { width: 100%; border-collapse: collapse; min-width: 860px; background: rgba(0,0,0,0.18); }
+    th, td { padding: 10px 10px; text-align:left; vertical-align: top; border-bottom: 1px solid var(--line); font-size: 13px; }
+    th { position: sticky; top: 0; background: rgba(10,14,24,0.95); backdrop-filter: blur(6px); font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+    tr:hover td { background: rgba(255,255,255,0.05); }
+
+    .muted { color: var(--muted); }
+    .trophies { margin-left: 6px; }
+    .runner-identity { display:flex; align-items:center; gap:10px; min-width:180px; }
+    .runner-silk { width:32px; height:36px; object-fit:contain; flex:0 0 auto; }
+    .summary-late-mail { display:block; flex:0 0 auto; }
+    .summary-late-mail img { display:block; width:72px; height:72px; object-fit:contain; }
+    .conviction { display:inline-block; margin-left:8px; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; white-space:nowrap; }
+    .conviction-founders-pick { background:linear-gradient(135deg, #c79a00, #8a6a00); color:#fff4bf; box-shadow:0 6px 18px rgba(138,106,0,0.28); }
+    .conviction-founders-premium { background:#176b45; color:#fff; box-shadow:0 6px 18px rgba(23,107,69,0.24); }
+    .ai-confidence-col { width: 92px; min-width: 92px; white-space: nowrap; }
+    .ai-confidence-cell { width: 92px; min-width: 92px; text-align:center; white-space:nowrap; }
+    .ai-confidence-value { font-size: 15px; font-weight: 700; line-height: 1; }
+    .units-col { width: 64px; min-width: 64px; white-space: nowrap; text-align: center; }
+    .units-cell { width: 64px; min-width: 64px; text-align:center; white-space:nowrap; }
+    .units-value { font-size: 15px; font-weight: 700; line-height: 1; }
+    .signal-col { width: 180px; min-width: 180px; white-space: nowrap; }
+    .signal-pill { display:inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; }
+    .signal-green { background: rgba(52,211,153,0.18); color: #8ef3cd; border: 1px solid rgba(52,211,153,0.45); }
+    .signal-amber { background: rgba(251,191,36,0.18); color: #ffd978; border: 1px solid rgba(251,191,36,0.45); }
+    .signal-red { background: rgba(251,113,133,0.18); color: #ffc1cb; border: 1px solid rgba(251,113,133,0.45); }
+
+    .logo-row { display:flex; align-items:center; gap:10px; justify-content:center; margin-top: 10px; }
+    .logo-row img { width: 160px; max-width: 60vw; }
+
+    details { border: 1px solid var(--line); background: rgba(0,0,0,0.18); border-radius: 16px; padding: 10px 12px; }
+    summary { cursor:pointer; font-weight: 700; }
+
+    footer { margin-top: 22px; color: var(--muted); font-size: 12px; text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="banner"><img src="/assets/PuntingIQemailbanner.png" alt="PuntingIQ"></div>
+      <div class="logo-row">
+        <img src="/assets/TrackIQ%20logo%202.png" alt="TrackIQ">
+      </div>
+      <h1 class="title">PUNTINGIQ – DAILY INTELLIGENCE BRIEF</h1>
+      <div class="subtitle">TrackIQ – Today's race intelligence • Powered by TrackIQ</div>
+      <div class="meta">Date: <strong>2026-12-13</strong> • High-confidence selections based on ladder-aware and model-driven analysis.</div>
+
+        <div class="grid">
+            <a href="#best-bets" class="pill"><div class="k">Best Bets</div><div class="v">1</div></a>
+            
+            <a href="#system-bets" class="pill"><div class="k">System Bets</div><div class="v">1</div></a>
+            <a href="#trophy-horses" class="pill"><div class="k">Trophy Horses</div><div class="v">0</div></a>
+            <a href="#value-edge" class="pill"><div class="k">Value Edge</div><div class="v">2</div></a>
+            <a href="#value-hunt" class="pill"><div class="k">Value Hunt</div><div class="v">2</div></a>
+            <a href="#top-picks" class="pill"><div class="k">Top Picks</div><div class="v">0</div></a>
+            <a href="#founders-premium" class="pill"><div class="k">Founder's Premium</div><div class="v">1</div></a>
+        </div>
+    </div>
+
+        <section class="section" id="best-bets">
+            <div class="section-h">
+                <div>
+                    <h2>BEST BETS (Elite Selection Bets)</h2>
+                    <p>High-confidence selections based on full ladder-aware analysis. Best Bets must pass all filters.</p>
+                </div>
+                <div class="tag">1 runners</div>
+            </div>
+            <div class="content">
+                <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Race</th>
+              <th>Runner</th>
+              <th>Runner Snapshot</th>
+              <th>Odds</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>Hobart R2</td>
+              <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/146875.png" alt="Annie&#x27;s Pride silks" class="runner-silk" loading="lazy"><div><strong>#6 Annie's Pride</strong> <span class='muted'>(Barrier 5)</span><br><span class='muted'>Jockey:</span> S.K.Kennedy <span class='muted'>| Trainer:</span> J.L.Keys</div></div></td>
+              <td><div>Form: 533</div><div>Track: 2:0-0-1</div><div>Distance: 2:0-0-1</div><div class='muted'>Comment: Closed well fresh, then led and gave a sight second up. Should be breaking through soon. </div></td>
+              <td>W5.75 / P1.55</td>
+            </tr>
+            
+          </tbody>
+        </table>
+        </div>
+            </div>
+        </section>
+
+        <section class="section" id="system-bets">
+            <div class="section-h">
+                <div>
+                    <h2>SYSTEM BETS</h2>
+                    <p>System Bets are rule-qualified selections with win odds below $3.00. From 3 October 2026, each selection uses 5 units total: 1 unit WIN + 4 units PLACE when place odds are 1.25 or higher. If place odds are below 1.25 or unavailable, stake 5 units WIN (on the nose). This replaces the historical place-only staking method. Scratched selections are shown for reference only and excluded from the active runner count.</p>
+                </div>
+                <div class="tag">1 runners</div>
+            </div>
+            <div class="content">
+                <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Race</th>
+              <th>Runner</th>
+              <th>Runner Snapshot</th>
+              <th>Tempo</th>
+              <th>Odds</th>
+              <th>Recommended Stake</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>Nowra R2</td>
+              <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/200684.png" alt="Showzel silks" class="runner-silk" loading="lazy"><div><strong>#4 Showzel</strong> <span class='muted'>(Barrier 1)</span><br><span class='muted'>Jockey:</span> T.Berry <span class='muted'>| Trainer:</span> B.Baker</div></div></td>
+              <td><div>Form: 2</div><div>Track: 0:0-0-0</div><div>Distance: 0:0-0-0</div><div class='muted'>Comment: </div></td>
+              <td><div>Tempo Profile: On‑Pace Early + Strong Late</div><div>Tempo Match: ✔ Ideal — Forward Early + Strong Late</div><div class='muted'>Tempo Risk: Low</div></td>
+              <td>W1.40 / P1.04</td>
+              <td>5 units WIN (on the nose)</td>
+            </tr>
+            
+          </tbody>
+        </table>
+        </div>
+            </div>
+        </section>
+
+        <section class="section" id="trophy-horses">
+            <div class="section-h">
+                <div>
+                    <h2>TROPHY HORSES</h2>
+                    <p>Bronze: 1 unit PLACE when place odds are $1.25 or higher; Silver: 2 units PLACE when place odds are $1.25 or higher; Gold: 1 unit WIN on the nose. Bronze and Silver runners below $1.25 for the place are displayed with their trophy tier but are not recommended bets. The official live ledger starts prospectively on 2 November 2026.</p>
+                </div>
+                <div class="tag">0 recommended bets</div>
+            </div>
+            <div class="content">
+                <p class='muted'>No selections available.</p>
+            </div>
+        </section>
+
+        <section class="section" id="value-edge">
+            <div class="section-h">
+                <div>
+                    <h2>VALUE EDGE (ROI Product)</h2>
+                    <p>Positive overlays that don't qualify as Best or System Bets.</p>
+                </div>
+                <div class="tag">2 runners</div>
+            </div>
+            <div class="content">
+                
+      <details style="margin-bottom: 12px;">
+        <summary>How to use Value Edge (read before betting)</summary>
+        <div class="muted" style="margin-top:8px; line-height:1.45;">
+          Value Edge highlights potential market inefficiencies. It is NOT a tipping list.
+          These runners are pricing opportunities for analysis, not automatic bets.
+          Apply your own judgement, staking strategy, and risk tolerance.
+          <br><strong>Recommended bet: WIN only, using the published recommended units.</strong>
+        </div>
+      </details>
+    <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Race</th>
+              <th>Runner</th>
+                            <th class="ai-confidence-col">Model Rating</th>
+                            <th class="units-col">AI Recommended Units</th>
+                            <th>Model Edge</th>
+              <th>Odds</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>Geraldton R1</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/114287.png" alt="The Stalagmite silks" class="runner-silk" loading="lazy"><div><strong>#4 The Stalagmite</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>44.2</div></td>
+                            <td class='units-cell'><div class='units-value'>1</div></td>
+              <td>Win Chance=40.0%, Executable Edge=9.7%<br>Place Chance=56.7%, Place Edge=-14.7%</td>
+              <td>W3.30 / P1.40</td>
+            </tr>
+            
+            <tr>
+              <td>Moe R3</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/100520.png" alt="Ballistic Romeo silks" class="runner-silk" loading="lazy"><div><strong>#4 Ballistic Romeo</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>45.1</div></td>
+                            <td class='units-cell'><div class='units-value'>1</div></td>
+              <td>Win Chance=40.9%, Executable Edge=14.6%<br>Place Chance=57.8%, Place Edge=-1.1%</td>
+              <td>W3.80 / P1.70</td>
+            </tr>
+            
+          </tbody>
+        </table>
+        </div>
+            </div>
+        </section>
+
+        <section class="section" id="value-hunt">
+            <div class="section-h">
+                <div>
+                    <h2>VALUE HUNT (HIGH-ODDS VALUE)</h2>
+                    <p>Higher-odds value picks with strict filters and one selection maximum per race.</p>
+                </div>
+                <div class="tag">2 runners</div>
+            </div>
+            <div class="content">
+                <p class='muted'>Higher-odds value picks with strict filters (Win Odds 3.00-15.00, Executable Edge >= 8%, Win Chance >= 15%, Model Rating >= 42).</p><p class='muted'><strong>Recommended bet: 1 unit each way (1 unit WIN + 1 unit PLACE, 2 units total).</strong></p><p class='muted'>Selection cap: maximum one Value Hunt pick per race.</p><div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Race</th>
+              <th>Runner</th>
+                            <th class="ai-confidence-col">Model Rating</th>
+                            <th class="units-col">Recommended Bet</th>
+                            <th>Model Profile</th>
+              <th>Odds</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>Geraldton R1</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/114287.png" alt="The Stalagmite silks" class="runner-silk" loading="lazy"><div><strong>#4 The Stalagmite</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>44.2</div></td>
+                            <td class='units-cell'><div class='units-value'>1u each way</div></td>
+              <td>Win Chance=40.0%, Executable Edge=9.7%<br>Place Chance=56.7%, Place Edge=-14.7%</td>
+              <td>W3.30 / P1.40</td>
+            </tr>
+            
+            <tr>
+              <td>Moe R3</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/100520.png" alt="Ballistic Romeo silks" class="runner-silk" loading="lazy"><div><strong>#4 Ballistic Romeo</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>45.1</div></td>
+                            <td class='units-cell'><div class='units-value'>1u each way</div></td>
+              <td>Win Chance=40.9%, Executable Edge=14.6%<br>Place Chance=57.8%, Place Edge=-1.1%</td>
+              <td>W3.80 / P1.70</td>
+            </tr>
+            
+          </tbody>
+        </table>
+        </div>
+            </div>
+        </section>
+
+        <section class="section" id="top-picks">
+            <div class="section-h">
+                <div>
+                    <h2>TOP PICKS (STRICT QUALIFIERS)</h2>
+                    <p>Model-rating-qualified race leaders with price and executable-edge guards.</p>
+                </div>
+                <div class="tag">0 selections</div>
+            </div>
+            <div class="content">
+                <p class="muted">AI-ranked win selections require at least 15% calibrated win probability and 20% expected edge at the available price, within the published odds range. Up to three selections may be made per day. Selections in the same race are Dutch-staked to one unit total for an equal gross return. 🏅 Founder's Pick is informational. Founder's Premium is a separate WIN betting product.</p><p class='muted'>No selections available.</p>
+            </div>
+        </section>
+
+        <section class="section" id="founders-premium">
+            <div class="section-h">
+                <div>
+                    <h2>FOUNDER'S PREMIUM</h2>
+                    <p>WIN-only qualifiers from the daily form-based shortlist, with verified horse history, race form, at least 20% model win probability and $2.00-$5.00 WIN odds. Maximum one selection per race, chosen by highest model rating. Recommended bet: flat 1u ($10) WIN per selection. A PLACE price is not required.</p>
+                </div>
+                <div class="tag">1 selections</div>
+            </div>
+            <div class="content">
+                <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Race</th>
+              <th>Runner</th>
+                            <th class="ai-confidence-col">Model Rating</th>
+                            <th class="units-col">Recommended Bet</th>
+                            <th>Model Profile</th>
+              <th>Odds</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>Hobart R6</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/111226.png" alt="Taroona silks" class="runner-silk" loading="lazy"><div><strong>#4 Taroona</strong><span class='trophies'></span><span class='conviction conviction-founders-premium'>🏅 Founder's Premium</span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>35.5</div></td>
+                            <td class='units-cell'><div class='units-value'>1u WIN</div></td>
+              <td>Win Chance=28.3%</td>
+              <td>W2.25 / P1.40</td>
+            </tr>
+            
+          </tbody>
+        </table>
+        </div>
+            </div>
+        </section>
+
+        <section class="section" id="full-summary">
+            <div class="section-h">
+                <div>
+                    <h2>FULL RACE-BY-RACE SUMMARY</h2>
+                    <p>Our analysis of every race today. Runners without a published WIN price are shown for information only.</p>
+                </div>
+                <div class="tag">60 runners</div>
+            </div>
+            <div class="content">
+                <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Race</th>
+              <th>Runner</th>
+                            <th class="ai-confidence-col">Model Rating</th>
+                            
+                            <th>Model Profile</th>
+              <th>Odds</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>Bendigo R1</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/72930.png" alt="Red Mink silks" class="runner-silk" loading="lazy"><div><strong>#9 Red Mink</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>26.4</div></td>
+                            
+              <td>Win Chance=16.6%, Executable Edge=-3.4%<br>Place Chance=56.0%, Place Edge=-1.1%</td>
+              <td>W5.00 / P1.75</td>
+            </tr>
+            
+            <tr>
+              <td>Bendigo R2</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/194998.png" alt="Seagoe silks" class="runner-silk" loading="lazy"><div><strong>#12 Seagoe</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>27.1</div></td>
+                            
+              <td>Win Chance=18.6%, Executable Edge=-13.7%<br>Place Chance=52.7%, Place Edge=-18.7%</td>
+              <td>W3.10 / P1.40</td>
+            </tr>
+            
+            <tr>
+              <td>Bendigo R3</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/8097.png" alt="Kokeshi silks" class="runner-silk" loading="lazy"><div><strong>#10 Kokeshi</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>26.0</div></td>
+                            
+              <td>Win Chance=16.1%, Executable Edge=-28.4%<br>Place Chance=56.0%, Place Edge=-21.0%</td>
+              <td>W2.25 / P1.30</td>
+            </tr>
+            
+            <tr>
+              <td>Bendigo R4</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/202086.png" alt="Russian Firebird silks" class="runner-silk" loading="lazy"><div><strong>#4 Russian Firebird</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>19.2</div></td>
+                            
+              <td>Win Chance=13.7%, Executable Edge=-1.7%<br>Place Chance=35.5%, Place Edge=-8.0%</td>
+              <td>W6.50 / P2.30</td>
+            </tr>
+            
+            <tr>
+              <td>Bendigo R5</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/1114.png" alt="Bold Bordeaux silks" class="runner-silk" loading="lazy"><div><strong>#4 Bold Bordeaux</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>22.0</div></td>
+                            
+              <td>Win Chance=13.8%, Executable Edge=5.5%<br>Place Chance=46.4%, Place Edge=19.4%</td>
+              <td>W12.00 / P3.70</td>
+            </tr>
+            
+            <tr>
+              <td>Bendigo R6</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/209862.png" alt="Share The Music silks" class="runner-silk" loading="lazy"><div><strong>#8 Share The Music</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>21.1</div></td>
+                            
+              <td>Win Chance=18.0%, Executable Edge=2.6%<br>Place Chance=30.5%, Place Edge=-11.1%</td>
+              <td>W6.50 / P2.40</td>
+            </tr>
+            
+            <tr>
+              <td>Bendigo R7</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/201330.png" alt="Tremont silks" class="runner-silk" loading="lazy"><div><strong>#1 Tremont</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>32.0</div></td>
+                            
+              <td>Win Chance=27.2%, Executable Edge=7.2%<br>Place Chance=46.6%, Place Edge=-15.9%</td>
+              <td>W5.00 / P1.60</td>
+            </tr>
+            
+            <tr>
+              <td>Bendigo R8</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/186109.png" alt="Till Queen silks" class="runner-silk" loading="lazy"><div><strong>#6 Till Queen</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>28.9</div></td>
+                            
+              <td>Win Chance=21.1%, Executable Edge=1.1%<br>Place Chance=52.1%, Place Edge=-0.5%</td>
+              <td>W5.00 / P1.90</td>
+            </tr>
+            
+            <tr>
+              <td>Bordertown R1</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/203177.png" alt="Fo&#x27;castle silks" class="runner-silk" loading="lazy"><div><strong>#2 Fo'castle</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>14.0</div></td>
+                            
+              <td>Win Chance=5.9%, Executable Edge=1.5%<br>Place Chance=38.4%, Place Edge=N/A</td>
+              <td>W23.00</td>
+            </tr>
+            
+            <tr>
+              <td>Bordertown R2</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/151206.png" alt="Paycheck silks" class="runner-silk" loading="lazy"><div><strong>#10 Paycheck</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>22.4</div></td>
+                            
+              <td>Win Chance=19.1%, Executable Edge=N/A<br>Place Chance=32.1%, Place Edge=N/A</td>
+              <td>WIN price not verified in our feed &mdash; model pick only</td>
+            </tr>
+            
+            <tr>
+              <td>Bordertown R3</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/12566.png" alt="Mr Ribtickler silks" class="runner-silk" loading="lazy"><div><strong>#2 Mr Ribtickler</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>32.9</div></td>
+                            
+              <td>Win Chance=33.1%, Executable Edge=18.1%<br>Place Chance=32.2%, Place Edge=N/A</td>
+              <td>W6.70</td>
+            </tr>
+            
+            <tr>
+              <td>Bordertown R4</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/86545.png" alt="Et Tu Kirkliston silks" class="runner-silk" loading="lazy"><div><strong>#3 Et Tu Kirkliston</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>18.1</div></td>
+                            
+              <td>Win Chance=14.9%, Executable Edge=10.8%<br>Place Chance=27.9%, Place Edge=N/A</td>
+              <td>W24.40</td>
+            </tr>
+            
+            <tr>
+              <td>Bordertown R5</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/205646.png" alt="Attain silks" class="runner-silk" loading="lazy"><div><strong>#1 Attain</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>28.6</div></td>
+                            
+              <td>Win Chance=23.6%, Executable Edge=N/A<br>Place Chance=43.6%, Place Edge=N/A</td>
+              <td>WIN price not verified in our feed &mdash; model pick only</td>
+            </tr>
+            
+            <tr>
+              <td>Bordertown R6</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/190890.png" alt="Popthebubbly silks" class="runner-silk" loading="lazy"><div><strong>#5 Popthebubbly</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>30.4</div></td>
+                            
+              <td>Win Chance=22.9%, Executable Edge=N/A<br>Place Chance=53.0%, Place Edge=N/A</td>
+              <td>WIN price not verified in our feed &mdash; model pick only</td>
+            </tr>
+            
+            <tr>
+              <td>Bordertown R7</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/151206.png" alt="Durham silks" class="runner-silk" loading="lazy"><div><strong>#5 Durham</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>30.0</div></td>
+                            
+              <td>Win Chance=26.0%, Executable Edge=N/A<br>Place Chance=41.9%, Place Edge=N/A</td>
+              <td>WIN price not verified in our feed &mdash; model pick only</td>
+            </tr>
+            
+            <tr>
+              <td>Bordertown R8</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/201102.png" alt="Arabella Star silks" class="runner-silk" loading="lazy"><div><strong>#7 Arabella Star</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>24.2</div></td>
+                            
+              <td>Win Chance=19.1%, Executable Edge=N/A<br>Place Chance=39.4%, Place Edge=N/A</td>
+              <td>WIN price not verified in our feed &mdash; model pick only</td>
+            </tr>
+            
+            <tr>
+              <td>Geraldton R1</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/114287.png" alt="The Stalagmite silks" class="runner-silk" loading="lazy"><div><strong>#4 The Stalagmite</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>44.2</div></td>
+                            
+              <td>Win Chance=40.0%, Executable Edge=9.7%<br>Place Chance=56.7%, Place Edge=-14.7%</td>
+              <td>W3.30 / P1.40</td>
+            </tr>
+            
+            <tr>
+              <td>Geraldton R2</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/82882.png" alt="Kallahti silks" class="runner-silk" loading="lazy"><div><strong>#1 Kallahti</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>27.3</div></td>
+                            
+              <td>Win Chance=23.8%, Executable Edge=3.8%<br>Place Chance=37.6%, Place Edge=-16.4%</td>
+              <td>W5.00 / P1.85</td>
+            </tr>
+            
+            <tr>
+              <td>Geraldton R3</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/196802.png" alt="Champeze silks" class="runner-silk" loading="lazy"><div><strong>#5 Champeze</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>33.7</div></td>
+                            
+              <td>Win Chance=30.5%, Executable Edge=-7.9%<br>Place Chance=43.0%, Place Edge=-36.3%</td>
+              <td>W2.60 / P1.26</td>
+            </tr>
+            
+            <tr>
+              <td>Geraldton R4</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/181913.png" alt="Girls On Fire silks" class="runner-silk" loading="lazy"><div><strong>#5 Girls On Fire</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>31.8</div></td>
+                            
+              <td>Win Chance=28.9%, Executable Edge=-14.6%<br>Place Chance=40.5%, Place Edge=-37.6%</td>
+              <td>W2.30 / P1.28</td>
+            </tr>
+            
+            <tr>
+              <td>Geraldton R5</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/88470.png" alt="Encosta De Money silks" class="runner-silk" loading="lazy"><div><strong>#1 Encosta De Money</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>20.4</div></td>
+                            
+              <td>Win Chance=16.2%, Executable Edge=-4.6%<br>Place Chance=33.1%, Place Edge=-18.2%</td>
+              <td>W4.80 / P1.95</td>
+            </tr>
+            
+            <tr>
+              <td>Geraldton R6</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/196802.png" alt="Violent silks" class="runner-silk" loading="lazy"><div><strong>#7 Violent</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>33.2</div></td>
+                            
+              <td>Win Chance=28.6%, Executable Edge=1.6%<br>Place Chance=46.9%, Place Edge=-15.6%</td>
+              <td>W3.70 / P1.60</td>
+            </tr>
+            
+            <tr>
+              <td>Geraldton R7</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/6678.png" alt="Southland silks" class="runner-silk" loading="lazy"><div><strong>#4 Southland</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>36.6</div></td>
+                            
+              <td>Win Chance=32.4%, Executable Edge=6.7%<br>Place Chance=49.4%, Place Edge=-15.1%</td>
+              <td>W3.90 / P1.55</td>
+            </tr>
+            
+            <tr>
+              <td>Geraldton R8</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/11775.png" alt="Patchwork silks" class="runner-silk" loading="lazy"><div><strong>#3 Patchwork</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>20.9</div></td>
+                            
+              <td>Win Chance=20.1%, Executable Edge=4.7%<br>Place Chance=23.4%, Place Edge=-20.1%</td>
+              <td>W6.50 / P2.30</td>
+            </tr>
+            
+            <tr>
+              <td>Hobart R1</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/168891.png" alt="Gwan So silks" class="runner-silk" loading="lazy"><div><strong>#1 Gwan So</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>33.6</div></td>
+                            
+              <td>Win Chance=25.8%, Executable Edge=-4.5%<br>Place Chance=57.1%, Place Edge=3.1%</td>
+              <td>W3.30 / P1.85</td>
+            </tr>
+            
+            <tr>
+              <td>Hobart R2</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/146875.png" alt="Annie&#x27;s Pride silks" class="runner-silk" loading="lazy"><div><strong>#6 Annie's Pride</strong><span class='trophies'></span><span class='conviction conviction-founders-pick'>🏅 Founder's Pick</span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>25.1</div></td>
+                            
+              <td>Win Chance=14.0%, Executable Edge=-3.4%<br>Place Chance=58.7%, Place Edge=-5.8%</td>
+              <td>W5.75 / P1.55</td>
+            </tr>
+            
+            <tr>
+              <td>Hobart R3</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/157017.png" alt="Timmie Lad silks" class="runner-silk" loading="lazy"><div><strong>#7 Timmie Lad</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>23.6</div></td>
+                            
+              <td>Win Chance=18.7%, Executable Edge=-21.3%<br>Place Chance=38.2%, Place Edge=-39.9%</td>
+              <td>W2.50 / P1.28</td>
+            </tr>
+            
+            <tr>
+              <td>Hobart R4</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/149929.png" alt="Night People silks" class="runner-silk" loading="lazy"><div><strong>#1 Night People</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>28.8</div></td>
+                            
+              <td>Win Chance=23.3%, Executable Edge=-5.3%<br>Place Chance=45.5%, Place Edge=-21.2%</td>
+              <td>W3.50 / P1.50</td>
+            </tr>
+            
+            <tr>
+              <td>Hobart R5</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/197313.png" alt="Up To Tori silks" class="runner-silk" loading="lazy"><div><strong>#14 Up To Tori</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>24.9</div></td>
+                            
+              <td>Win Chance=17.7%, Executable Edge=1.0%<br>Place Chance=46.8%, Place Edge=3.3%</td>
+              <td>W6.00 / P2.30</td>
+            </tr>
+            
+            <tr>
+              <td>Hobart R6</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/111226.png" alt="Taroona silks" class="runner-silk" loading="lazy"><div><strong>#4 Taroona</strong><span class='trophies'></span><span class='conviction conviction-founders-premium'>🏅 Founder's Premium</span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>35.5</div></td>
+                            
+              <td>Win Chance=28.3%, Executable Edge=-16.2%<br>Place Chance=57.2%, Place Edge=-14.3%</td>
+              <td>W2.25 / P1.40</td>
+            </tr>
+            
+            <tr>
+              <td>Hobart R7</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/199068.png" alt="Georgaroni silks" class="runner-silk" loading="lazy"><div><strong>#5 Georgaroni</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>31.9</div></td>
+                            
+              <td>Win Chance=26.3%, Executable Edge=12.0%<br>Place Chance=48.7%, Place Edge=-0.1%</td>
+              <td>W7.00 / P2.05</td>
+            </tr>
+            
+            <tr>
+              <td>Hobart R8</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/210116.png" alt="Wounded Eagle silks" class="runner-silk" loading="lazy"><div><strong>#2 Wounded Eagle</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>19.7</div></td>
+                            
+              <td>Win Chance=16.4%, Executable Edge=1.5%<br>Place Chance=29.6%, Place Edge=-12.1%</td>
+              <td>W6.75 / P2.40</td>
+            </tr>
+            
+            <tr>
+              <td>Illawarra Grange R1</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/92398.png" alt="Fly The Wind silks" class="runner-silk" loading="lazy"><div><strong>#5 Fly The Wind</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>37.8</div></td>
+                            
+              <td>Win Chance=31.1%, Executable Edge=-10.5%<br>Place Chance=57.6%, Place Edge=-24.3%</td>
+              <td>W2.40 / P1.22</td>
+            </tr>
+            
+            <tr>
+              <td>Illawarra Grange R2</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/156999.png" alt="Time For Mary silks" class="runner-silk" loading="lazy"><div><strong>#9 Time For Mary</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>30.9</div></td>
+                            
+              <td>Win Chance=22.4%, Executable Edge=-7.0%<br>Place Chance=56.3%, Place Edge=-17.7%</td>
+              <td>W3.40 / P1.35</td>
+            </tr>
+            
+            <tr>
+              <td>Illawarra Grange R3</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/174503.png" alt="Gittya Own silks" class="runner-silk" loading="lazy"><div><strong>#7 Gittya Own</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>33.0</div></td>
+                            
+              <td>Win Chance=21.2%, Executable Edge=7.9%<br>Place Chance=68.1%, Place Edge=36.9%</td>
+              <td>W7.50 / P3.20</td>
+            </tr>
+            
+            <tr>
+              <td>Illawarra Grange R4</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/116099.png" alt="Virtuoso silks" class="runner-silk" loading="lazy"><div><strong>#8 Virtuoso</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>41.1</div></td>
+                            
+              <td>Win Chance=30.4%, Executable Edge=-1.8%<br>Place Chance=73.2%, Place Edge=-4.9%</td>
+              <td>W3.10 / P1.28</td>
+            </tr>
+            
+            <tr>
+              <td>Illawarra Grange R5</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/884.png" alt="Kirkuk silks" class="runner-silk" loading="lazy"><div><strong>#5 Kirkuk</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>35.3</div></td>
+                            
+              <td>Win Chance=29.0%, Executable Edge=-2.2%<br>Place Chance=54.1%, Place Edge=-17.3%</td>
+              <td>W3.20 / P1.40</td>
+            </tr>
+            
+            <tr>
+              <td>Illawarra Grange R6</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/182171.png" alt="Squeezebox silks" class="runner-silk" loading="lazy"><div><strong>#4 Squeezebox</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>31.6</div></td>
+                            
+              <td>Win Chance=22.2%, Executable Edge=-0.5%<br>Place Chance=59.9%, Place Edge=-0.7%</td>
+              <td>W4.40 / P1.65</td>
+            </tr>
+            
+            <tr>
+              <td>Moe R1</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/203763.png" alt="Xuxa Kiss silks" class="runner-silk" loading="lazy"><div><strong>#8 Xuxa Kiss</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>11.9</div></td>
+                            
+              <td>Win Chance=6.0%, Executable Edge=-17.8%<br>Place Chance=29.3%, Place Edge=-44.2%</td>
+              <td>W4.20 / P1.36</td>
+            </tr>
+            
+            <tr>
+              <td>Moe R2</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/185525.png" alt="Frosted Amber silks" class="runner-silk" loading="lazy"><div><strong>#6 Frosted Amber</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>27.3</div></td>
+                            
+              <td>Win Chance=24.7%, Executable Edge=6.6%<br>Place Chance=35.2%, Place Edge=-10.3%</td>
+              <td>W5.50 / P2.20</td>
+            </tr>
+            
+            <tr>
+              <td>Moe R3</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/100520.png" alt="Ballistic Romeo silks" class="runner-silk" loading="lazy"><div><strong>#4 Ballistic Romeo</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>45.1</div></td>
+                            
+              <td>Win Chance=40.9%, Executable Edge=14.6%<br>Place Chance=57.8%, Place Edge=-1.1%</td>
+              <td>W3.80 / P1.70</td>
+            </tr>
+            
+            <tr>
+              <td>Moe R4</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/38623.png" alt="The Underquoter silks" class="runner-silk" loading="lazy"><div><strong>#10 The Underquoter</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>29.4</div></td>
+                            
+              <td>Win Chance=25.8%, Executable Edge=-6.5%<br>Place Chance=40.4%, Place Edge=-26.2%</td>
+              <td>W3.10 / P1.50</td>
+            </tr>
+            
+            <tr>
+              <td>Moe R5</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/16992.png" alt="Flying Jude silks" class="runner-silk" loading="lazy"><div><strong>#6 Flying Jude</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>24.2</div></td>
+                            
+              <td>Win Chance=20.5%, Executable Edge=-17.9%<br>Place Chance=35.3%, Place Edge=-36.1%</td>
+              <td>W2.60 / P1.40</td>
+            </tr>
+            
+            <tr>
+              <td>Moe R6</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/37473.png" alt="My China Plate silks" class="runner-silk" loading="lazy"><div><strong>#2 My China Plate</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>35.2</div></td>
+                            
+              <td>Win Chance=33.5%, Executable Edge=-15.3%<br>Place Chance=40.2%, Place Edge=-41.7%</td>
+              <td>W2.05 / P1.22</td>
+            </tr>
+            
+            <tr>
+              <td>Moe R7</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/205220.png" alt="Bella Pietra silks" class="runner-silk" loading="lazy"><div><strong>#9 Bella Pietra</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>17.9</div></td>
+                            
+              <td>Win Chance=15.8%, Executable Edge=4.1%<br>Place Chance=24.3%, Place Edge=-13.5%</td>
+              <td>W8.50 / P2.65</td>
+            </tr>
+            
+            <tr>
+              <td>Nowra R1</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/306.png" alt="Our Lady Peace silks" class="runner-silk" loading="lazy"><div><strong>#4 Our Lady Peace</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>39.3</div></td>
+                            
+              <td>Win Chance=29.2%, Executable Edge=-4.1%<br>Place Chance=69.3%, Place Edge=7.6%</td>
+              <td>W3.00 / P1.62</td>
+            </tr>
+            
+            <tr>
+              <td>Nowra R2</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/200684.png" alt="Showzel silks" class="runner-silk" loading="lazy"><div><strong>#4 Showzel</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>41.7</div></td>
+                            
+              <td>Win Chance=30.4%, Executable Edge=-41.0%<br>Place Chance=75.6%, Place Edge=-20.5%</td>
+              <td>W1.40 / P1.04</td>
+            </tr>
+            
+            <tr>
+              <td>Nowra R3</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/306.png" alt="Maremoto silks" class="runner-silk" loading="lazy"><div><strong>#3 Maremoto</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>38.7</div></td>
+                            
+              <td>Win Chance=28.4%, Executable Edge=-16.0%<br>Place Chance=69.5%, Place Edge=-2.0%</td>
+              <td>W2.25 / P1.40</td>
+            </tr>
+            
+            <tr>
+              <td>Nowra R4</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/16041.png" alt="State Secret silks" class="runner-silk" loading="lazy"><div><strong>#5 State Secret</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>40.5</div></td>
+                            
+              <td>Win Chance=33.6%, Executable Edge=-37.8%<br>Place Chance=61.3%, Place Edge=-34.9%</td>
+              <td>W1.40 / P1.04</td>
+            </tr>
+            
+            <tr>
+              <td>Nowra R5</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/176104.png" alt="Pyra silks" class="runner-silk" loading="lazy"><div><strong>#6 Pyra</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>23.8</div></td>
+                            
+              <td>Win Chance=15.3%, Executable Edge=4.2%<br>Place Chance=49.2%, Place Edge=11.4%</td>
+              <td>W9.00 / P2.65</td>
+            </tr>
+            
+            <tr>
+              <td>Nowra R6</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/74297.png" alt="Temu Tilly silks" class="runner-silk" loading="lazy"><div><strong>#7 Temu Tilly</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>31.5</div></td>
+                            
+              <td>Win Chance=21.6%, Executable Edge=-9.6%<br>Place Chance=61.1%, Place Edge=-10.3%</td>
+              <td>W3.20 / P1.40</td>
+            </tr>
+            
+            <tr>
+              <td>Nowra R7</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/194863.png" alt="Showmara silks" class="runner-silk" loading="lazy"><div><strong>#4 Showmara</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>29.6</div></td>
+                            
+              <td>Win Chance=24.2%, Executable Edge=0.3%<br>Place Chance=46.1%, Place Edge=-18.5%</td>
+              <td>W4.20 / P1.55</td>
+            </tr>
+            
+            <tr>
+              <td>Nowra R8</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/161345.png" alt="On The Fly silks" class="runner-silk" loading="lazy"><div><strong>#6 On The Fly</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>32.1</div></td>
+                            
+              <td>Win Chance=26.2%, Executable Edge=4.5%<br>Place Chance=49.9%, Place Edge=-12.6%</td>
+              <td>W4.60 / P1.60</td>
+            </tr>
+            
+            <tr>
+              <td>Sunshine Coast R1</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/196673.png" alt="Cool Zumbelina silks" class="runner-silk" loading="lazy"><div><strong>#3 Cool Zumbelina</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>27.7</div></td>
+                            
+              <td>Win Chance=17.9%, Executable Edge=-19.1%<br>Place Chance=57.2%, Place Edge=-26.1%</td>
+              <td>W2.70 / P1.20</td>
+            </tr>
+            
+            <tr>
+              <td>Sunshine Coast R2</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/196505.png" alt="Symmetrique silks" class="runner-silk" loading="lazy"><div><strong>#2 Symmetrique</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>34.9</div></td>
+                            
+              <td>Win Chance=29.6%, Executable Edge=4.0%<br>Place Chance=50.7%, Place Edge=-8.2%</td>
+              <td>W3.90 / P1.70</td>
+            </tr>
+            
+            <tr>
+              <td>Sunshine Coast R3</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/65335.png" alt="Sheza Trap silks" class="runner-silk" loading="lazy"><div><strong>#8 Sheza Trap</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>36.0</div></td>
+                            
+              <td>Win Chance=27.4%, Executable Edge=2.4%<br>Place Chance=61.7%, Place Edge=-5.0%</td>
+              <td>W4.00 / P1.50</td>
+            </tr>
+            
+            <tr>
+              <td>Sunshine Coast R4</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/211061.png" alt="Unfaithful silks" class="runner-silk" loading="lazy"><div><strong>#7 Unfaithful</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>29.7</div></td>
+                            
+              <td>Win Chance=22.4%, Executable Edge=15.8%<br>Place Chance=51.4%, Place Edge=34.0%</td>
+              <td>W15.00 / P5.75</td>
+            </tr>
+            
+            <tr>
+              <td>Sunshine Coast R5</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/197235.png" alt="Watch This One silks" class="runner-silk" loading="lazy"><div><strong>#12 Watch This One</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>26.3</div></td>
+                            
+              <td>Win Chance=25.2%, Executable Edge=8.5%<br>Place Chance=29.6%, Place Edge=-16.9%</td>
+              <td>W6.00 / P2.15</td>
+            </tr>
+            
+            <tr>
+              <td>Sunshine Coast R6</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/194424.png" alt="Tivacious silks" class="runner-silk" loading="lazy"><div><strong>#4 Tivacious</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>35.5</div></td>
+                            
+              <td>Win Chance=30.8%, Executable Edge=10.8%<br>Place Chance=49.6%, Place Edge=-4.5%</td>
+              <td>W5.00 / P1.85</td>
+            </tr>
+            
+            <tr>
+              <td>Sunshine Coast R7</td>
+                            <td><div class='runner-identity'><img src="https://cdn.silks.racing.com/bb/11446.png" alt="Col Burn silks" class="runner-silk" loading="lazy"><div><strong>#1 Col Burn</strong><span class='trophies'></span></div></div></td>
+                            <td class='ai-confidence-cell'><div class='ai-confidence-value'>23.2</div></td>
+                            
+              <td>Win Chance=16.2%, Executable Edge=2.9%<br>Place Chance=44.1%, Place Edge=5.6%</td>
+              <td>W7.50 / P2.60</td>
+            </tr>
+            
+          </tbody>
+        </table>
+        </div>
+            </div>
+        </section>
+
+    <footer>
+      <p>☒ PuntingIQ Edge — Australia’s most disciplined, data-driven racing intelligence.</p>
+      <p class="muted">Notes: Odds are SP and indicative only and subject to change. We prioritise quality over quantity — no forced tips.</p>
+    </footer>
+  </div>
+</body>
+</html>
