@@ -25,6 +25,7 @@ export const VENUE_DATA = JSON.parse(`{
     "picklebetparkgatton": "gatton",
     "picklebetparkwodonga": "wodonga",
     "picklebetparkwerribee": "werribee",
+    "picklebetparkwarwick": "warwick",
     "thomasfarmsrcmurraybridge": "murraybridge",
     "pinjarrapark": "pinjarra",
     "parkwodonga": "wodonga",
