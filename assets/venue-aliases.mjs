@@ -42,7 +42,8 @@ export const VENUE_DATA = JSON.parse(`{
     "parkgoldcoast": "goldcoast",
     "rosehillgardens": "rosehill",
     "waggariverside": "wagga",
-    "beaumontnewcastle": "newcastle"
+    "beaumontnewcastle": "newcastle",
+    "devonporttapetasynthetic": "devonport"
   }
 }`);
 
