@@ -31,6 +31,9 @@ function addStyles() {
     .horse-profile-factor-positive{color:#9fe0bb}
     .horse-profile-factor-caution{color:#f2cc82}
     .horse-profile-factor-neutral{color:#d4e7fa}
+    .horse-profile-verdict{margin-top:10px;padding:12px;border:1px solid #527aa6;border-radius:8px;background:#172e49;color:#fff}
+    .horse-profile-panel .horse-profile-verdict strong{margin:0 0 4px;color:#fff}
+    .horse-profile-panel .horse-profile-verdict p{margin:0;color:#fff}
     .horse-profile-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
     @container (max-width:760px){.horse-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @container (max-width:460px){.horse-profile-grid{grid-template-columns:minmax(0,1fr)}}
@@ -43,6 +46,10 @@ function addStyles() {
     .horse-profile-note{color:#bdcfe1}
     .horse-profile-long-form{margin-top:12px!important}
     .horse-profile-long-form>summary{font-weight:700}
+    .horse-profile-panel .horse-profile-run{margin:3px 0;border:1px solid #344a65;border-radius:5px;background:#16253a}
+    .horse-profile-panel .horse-profile-run:nth-of-type(even){background:#1b2c43}
+    .horse-profile-run>summary{padding:5px 8px;line-height:1.4}
+    .horse-profile-panel .horse-profile-run>p{margin:6px 8px}
   `;
   document.head.append(style);
 }
@@ -97,7 +104,9 @@ function renderProfile(panel, profile) {
     cautions.slice(0, 2).forEach(factor => panel.append(item("p", "horse-profile-factor-caution", factor.text)));
   }
   if (profile.summary && !factors.some(factor => profile.summary.startsWith(factor.text))) {
-    panel.append(item("strong", "", "PuntingIQ assessment"), item("p", "", profile.summary));
+    const verdict = item("div", "horse-profile-verdict");
+    verdict.append(item("strong", "", "PUNTINGIQ VERDICT"), item("p", "", profile.summary));
+    panel.append(verdict);
   }
   panel.append(item("strong", "", profile.statistics ? "Form & statistics" : "Form and conditions"));
   if (profile.statistics) renderStatistics(panel, profile.statistics);
@@ -113,7 +122,7 @@ function renderProfile(panel, profile) {
   }
   if (!profile.recent_runs.length) longForm.append(item("p", "", "No verified prior race history available."));
   profile.recent_runs.forEach(run => {
-    const detail = item("details");
+    const detail = item("details", "horse-profile-run");
     detail.append(item("summary", "", formatRunSummary(run)), item("p", "", run.detail));
     if (run.position !== undefined) {
       detail.append(item("p", "", `Field size: N/A · Days since previous start: ${
@@ -168,9 +177,10 @@ function renderStatistics(panel, stats) {
     ["Seconds", show(stats.career?.seconds)], ["Thirds", show(stats.career?.thirds)],
     ["Win rate", rate(stats.career?.win_rate)], ["Place rate", rate(stats.career?.place_rate)],
   ]);
-  group("Conditions", [
+  group("Recorded Conditions", [
     ["Track", formatRecord(stats.track)], ["Distance", formatRecord(stats.distance)],
-    ["Distance win", rate(stats.distance?.win_rate)], ["Distance place", rate(stats.distance?.place_rate)],
+    ...(stats.distance?.starts > 0 ?
+      [["Distance win", rate(stats.distance.win_rate)], ["Distance place", rate(stats.distance.place_rate)]] : []),
     ["Track / distance", formatRecord(stats.track_distance)],
     ...["firm", "good", "soft", "heavy", "synthetic"].map(key =>
       [key[0].toUpperCase() + key.slice(1), formatRecord(stats.conditions[key])]),
