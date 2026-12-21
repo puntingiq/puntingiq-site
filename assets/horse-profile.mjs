@@ -89,9 +89,10 @@ function renderProfile(panel, profile, sourceRow) {
     typeof profile.metrics[key] === "number" && Number.isFinite(profile.metrics[key]) && pattern.test(line)));
   const selectionDetails = Array.isArray(profile.factors) ? assessment.filter(line =>
     /^(?:System Bet|Best Bet|Value Edge|Value Hunt|Top Pick|Founder's Premium|Trophy Horses?|Elite Winner)\b/i.test(line)) : [];
-  const factors = Array.isArray(profile.factors) ? profile.factors.filter(factor =>
+  const supportingFactors = Array.isArray(profile.factors) ? profile.factors.filter(factor =>
     factor.tone !== "caution" && !selectionDetails.includes(factor.text)) :
     assessment.map(text => ({ tone: "neutral", text }));
+  const factors = supportingFactors.filter(factor => !profile.summary?.startsWith(factor.text));
   if (factors.length) {
     banner.append(item("strong", "", "Why this horse?"));
     factors.slice(0, 3).forEach(factor => banner.append(item("p", `horse-profile-factor-${factor.tone}`, factor.text)));
@@ -110,7 +111,7 @@ function renderProfile(panel, profile, sourceRow) {
     panel.append(item("strong", "", "Factors to watch"));
     cautions.slice(0, 2).forEach(factor => panel.append(item("p", "horse-profile-factor-caution", factor.text)));
   }
-  if (profile.summary && !factors.some(factor => profile.summary.startsWith(factor.text))) {
+  if (profile.summary) {
     const verdict = item("div", "horse-profile-verdict");
     verdict.append(item("strong", "", "PUNTINGIQ VERDICT"), item("p", "", profile.summary));
     panel.append(verdict);
