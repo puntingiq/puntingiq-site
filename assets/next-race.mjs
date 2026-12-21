@@ -1,4 +1,5 @@
 import { VENUE_FAMILIES } from "./venue-aliases.mjs";
+import { horseProfileControl } from "./horse-profile.mjs?v=1";
 
 export function businessDate(now = Date.now()) {
   const parts = new Intl.DateTimeFormat("en-CA", {
@@ -33,6 +34,7 @@ export function mergeRace(saved, live, now, maxQuoteAge = 900) {
       win_probability: local?.win_probability ?? null,
       advised_prices: local?.advised_prices || null,
       selections: local?.selections || [],
+      profile_runner_id: local?.id || null,
     };
   });
   const ranked = runners.filter(runner => Number.isFinite(runner.win_probability) &&
@@ -267,6 +269,7 @@ async function loadJSON(url) {
 
 export function mountDashboard(root) {
   let daily = null, feed = null, loadedAt = 0, selectedId = null, dashboard = null;
+  const profilesEnabled = root.dataset.horseProfiles === "true";
   let refreshTimer, busy = false;
   const histories = new Map();
   const status = root.querySelector(".nr-message");
@@ -426,7 +429,9 @@ export function mountDashboard(root) {
       const horse = node("div", "nr-horse");
       const identity = node("div");
       const marketRank = view.marketComplete ? view.marketRanks.get(runner.number) : null;
-      identity.append(node("strong", "", runner.name),
+      const expandable = profilesEnabled && (index < 2 || runner.selections.length) ?
+        horseProfileControl(document.createTextNode(runner.name), "pro", view.id, runner.profile_runner_id || "") : null;
+      identity.append(expandable ? expandable.button : node("strong", "", runner.name),
         node("small", "nr-muted", `#${runner.number}` + (marketRank ? ` · Market #${marketRank}` : "")));
       const overlap = view.market.some(marketRunner => marketRunner.number === runner.number);
       if (overlap) identity.append(node("span", "nr-overlap", "Model + Market"));
@@ -449,6 +454,7 @@ export function mountDashboard(root) {
       movement.append(renderPriceMovement(history, runner));
       row.append(node("span", "nr-rank", String(index + 1).padStart(2, "0")), horse,
         node("strong", "nr-probability", `${(runner.win_probability * 100).toFixed(1)}%`), systems, movement, prices);
+      if (expandable) row.append(expandable.panel);
       picks.append(row);
     });
     const others = view.runners.filter(runner => runner.selections.length &&
@@ -458,8 +464,13 @@ export function mountDashboard(root) {
       more.append(node("summary", "", `Other published selections in this race (${others.length})`));
       for (const runner of others) {
         const entry = node("div");
-        entry.append(node("strong", "", `#${runner.number} ${runner.name}`), badges(runner, false));
+        const expandable = profilesEnabled ?
+          horseProfileControl(document.createTextNode(`#${runner.number} ${runner.name}`),
+            "pro", view.id, runner.profile_runner_id || "") : null;
+        entry.append(expandable ? expandable.button : node("strong", "", `#${runner.number} ${runner.name}`),
+          badges(runner, false));
         runner.selections.forEach(selection => entry.append(node("small", "nr-advice", `${selection.system}: ${selection.advice}`)));
+        if (expandable) entry.append(expandable.panel);
         more.append(entry);
       }
       picks.append(more);
