@@ -24,6 +24,17 @@ function addStyles() {
     .horse-profile-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
     .horse-profile-metric-label{display:block;color:#c5ddf6;font-size:10px;font-weight:700;line-height:1.3}
     .horse-profile-metric-value{display:block;margin-top:3px;color:#fff;font-size:17px;font-weight:700}
+    .horse-profile-factor-positive{color:#9fe0bb}
+    .horse-profile-factor-caution{color:#f2cc82}
+    .horse-profile-factor-neutral{color:#d4e7fa}
+    .horse-profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+    .horse-profile-stat-group{min-width:0;padding:8px;border:1px solid #405776;border-radius:6px}
+    .horse-profile-stat-group strong{margin:0 0 4px}
+    .horse-profile-stat{display:flex;justify-content:space-between;gap:8px}
+    .horse-profile-stat span:last-child{text-align:right}
+    .horse-profile-note{color:#bdcfe1}
+    .horse-profile-long-form{margin-top:12px!important}
+    .horse-profile-long-form>summary{font-weight:700}
   `;
   document.head.append(style);
 }
@@ -54,26 +65,92 @@ function renderProfile(panel, profile) {
   ];
   const assessment = profile.assessment.filter(line => !repeatedMetrics.some(([key, pattern]) =>
     typeof profile.metrics[key] === "number" && Number.isFinite(profile.metrics[key]) && pattern.test(line)));
-  if (assessment.length) {
+  const factors = Array.isArray(profile.factors) ? profile.factors.filter(factor => factor.tone !== "caution") :
+    assessment.map(text => ({ tone: "neutral", text }));
+  if (factors.length) {
     banner.append(item("strong", "", "Why this horse?"));
-    assessment.forEach(line => banner.append(item("p", "", line)));
+    factors.forEach(factor => banner.append(item("p", `horse-profile-factor-${factor.tone}`, factor.text)));
   }
   panel.replaceChildren(banner);
-  panel.append(item("strong", "", "Form and conditions"));
+  const cautions = Array.isArray(profile.factors) ? profile.factors.filter(factor => factor.tone === "caution") : [];
+  if (cautions.length) {
+    panel.append(item("strong", "", "Factors to watch"));
+    cautions.slice(0, 3).forEach(factor => panel.append(item("p", "horse-profile-factor-caution", factor.text)));
+  }
+  if (profile.summary) {
+    panel.append(item("strong", "", "PuntingIQ assessment"), item("p", "", profile.summary));
+  }
+  panel.append(item("strong", "", profile.statistics ? "Form & statistics" : "Form and conditions"));
+  if (profile.statistics) renderStatistics(panel, profile.statistics);
   profile.context.forEach(line => panel.append(item("p", "", line)));
   if (profile.details.length) panel.append(item("p", "", profile.details.join(" · ")));
   if (profile.racecard_comment) {
     panel.append(item("strong", "", "RacingAPI racecard comment"),
       item("p", "", profile.racecard_comment));
   }
-  panel.append(item("strong", "", "Recent starts"));
-  if (!profile.recent_runs.length) panel.append(item("p", "", "No verified prior race history available."));
+  const longForm = item("details", "horse-profile-long-form");
+  longForm.append(item("summary", "", "Long form"));
+  if (!profile.recent_runs.length) longForm.append(item("p", "", "No verified prior race history available."));
   profile.recent_runs.forEach(run => {
     const detail = item("details");
     detail.append(item("summary", "", run.summary), item("p", "", run.detail));
+    if (run.position !== undefined) {
+      detail.append(item("p", "", `Field size: N/A · Days since previous start: ${
+        run.days_since_previous ?? "N/A"} · Starting price: ${run.starting_price || "N/A"}`));
+    }
     if (run.comment) detail.append(item("p", "", `RacingAPI result comment: ${run.comment}`));
-    panel.append(detail);
+    longForm.append(detail);
   });
+  panel.append(longForm);
+}
+
+function formatRecord(record) {
+  if (!record) return "N/A";
+  return `${record.starts}:${record.wins}-${record.seconds}-${record.thirds}`;
+}
+
+function renderStatistics(panel, stats) {
+  const grid = item("div", "horse-profile-grid");
+  const rate = value => typeof value === "number" && Number.isFinite(value) ? `${value.toFixed(1)}%` : "N/A";
+  const show = value => value === null || value === undefined || value === "" ? "N/A" : String(value);
+  const group = (title, rows) => {
+    const box = item("div", "horse-profile-stat-group");
+    box.append(item("strong", "", title));
+    rows.forEach(([label, value]) => {
+      const row = item("div", "horse-profile-stat");
+      row.append(item("span", "", label), item("span", "", value));
+      box.append(row);
+    });
+    grid.append(box);
+  };
+  group("Recorded career", [
+    ["Starts: 1st-2nd-3rd", formatRecord(stats.career)],
+    ["Win", rate(stats.career?.win_rate)], ["Place", rate(stats.career?.place_rate)],
+  ]);
+  group("Conditions", [
+    ["Track", formatRecord(stats.track)], ["Distance", formatRecord(stats.distance)],
+    ["Distance win", rate(stats.distance?.win_rate)], ["Distance place", rate(stats.distance?.place_rate)],
+    ["Track / distance", formatRecord(stats.track_distance)],
+    ...["firm", "good", "soft", "heavy", "synthetic"].map(key =>
+      [key[0].toUpperCase() + key.slice(1), formatRecord(stats.conditions[key])]),
+  ]);
+  group("Race profile", [
+    ["Age", show(stats.race.age)], ["Sex", show(stats.race.sex)],
+    ["Barrier", show(stats.race.barrier)], ["Weight", show(stats.race.weight)],
+    ["Jockey", show(stats.race.jockey)], ["Trainer", show(stats.race.trainer)],
+    ["Days since last start", show(stats.race.days_since_last_start)],
+  ]);
+  const connectionRows = [];
+  for (const role of ["jockey", "trainer"]) {
+    const label = role[0].toUpperCase() + role.slice(1);
+    const record = stats.connections[role];
+    connectionRows.push([`${label} starts: 1st-2nd-3rd`, formatRecord(record)],
+      [`${label} win`, rate(record?.win_rate)], [`${label} place`, rate(record?.place_rate)]);
+  }
+  group("Connections · prior 12 months", connectionRows);
+  panel.append(item("p", "horse-profile-note",
+    "Statistics use verified recorded results; the available history may be incomplete."),
+  grid);
 }
 
 export function formatProfileMetric(value, percent) {
@@ -86,21 +163,26 @@ async function loadProfile(tier, raceId, runnerId) {
     timeZone: "Australia/Sydney", year: "numeric", month: "2-digit", day: "2-digit",
   }).format(new Date());
   const key = `${day}:${tier}:${raceId}:${runnerId}`;
-  if (profileCache.has(key)) return profileCache.get(key);
-  const query = new URLSearchParams({ race: raceId, runner: runnerId });
-  const response = await fetch(`/premium-content/${tier}/horse-profile.json?${query}`, {
-    credentials: "same-origin", cache: "no-store",
-    headers: { Accept: "application/json" }, signal: AbortSignal.timeout(25000),
-  });
-  if (response.redirected || !response.headers.get("content-type")?.includes("application/json")) {
-    throw new Error("Please sign in again to view this profile.");
+  if (!profileCache.has(key)) {
+    const pending = (async () => {
+      const query = new URLSearchParams({ race: raceId, runner: runnerId });
+      const response = await fetch(`/premium-content/${tier}/horse-profile.json?${query}`, {
+        credentials: "same-origin", cache: "no-store",
+        headers: { Accept: "application/json" }, signal: AbortSignal.timeout(25000),
+      });
+      if (response.redirected || !response.headers.get("content-type")?.includes("application/json")) {
+        throw new Error("Please sign in again to view this profile.");
+      }
+      if (!response.ok) throw new Error(response.status === 404 ?
+        "This horse's profile is not available yet." : "The horse profile could not be loaded. Please try again.");
+      const profile = await response.json();
+      if (profile.business_date !== day) throw new Error("The horse profile is not from today.");
+      return profile;
+    })();
+    profileCache.set(key, pending);
+    pending.catch(() => profileCache.delete(key));
   }
-  if (!response.ok) throw new Error(response.status === 404 ?
-    "This horse's profile is not available yet." : "The horse profile could not be loaded. Please try again.");
-  const profile = await response.json();
-  if (profile.business_date !== day) throw new Error("The horse profile is not from today.");
-  profileCache.set(key, profile);
-  return profile;
+  return profileCache.get(key);
 }
 
 export function horseProfileControl(label, tier, raceId, runnerId) {

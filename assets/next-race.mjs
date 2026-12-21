@@ -1,5 +1,5 @@
 import { VENUE_FAMILIES } from "./venue-aliases.mjs";
-import { horseProfileControl } from "./horse-profile.mjs?v=2";
+import { horseProfileControl } from "./horse-profile.mjs?v=3";
 
 export function businessDate(now = Date.now()) {
   const parts = new Intl.DateTimeFormat("en-CA", {
@@ -402,7 +402,10 @@ export function mountDashboard(root) {
         node("strong", "nr-price", `$${runner.win.price.toFixed(2)}`));
       const horse = node("div", "nr-horse");
       const identity = node("div");
-      identity.append(node("strong", "", `#${runner.number} ${runner.name}`),
+      const expandable = profilesEnabled && runner.profile_runner_id ?
+        horseProfileControl(document.createTextNode(`#${runner.number} ${runner.name}`),
+          "pro", view.id, runner.profile_runner_id) : null;
+      identity.append(expandable ? expandable.button : node("strong", "", `#${runner.number} ${runner.name}`),
         node("small", "nr-muted", runner.win.bookmaker));
       horse.append(silk(runner), identity);
       const probability = runner.win_probability === null ? "No verified TrackIQ rating" :
@@ -410,6 +413,7 @@ export function mountDashboard(root) {
       tile.append(top, horse, node("p", "nr-market-profile", probability), badges(runner, overlap));
       if (!overlap) tile.append(node("small", "nr-muted", "Outside TrackIQ top four"));
       tile.append(renderPriceMovement(history, runner));
+      if (expandable) tile.append(expandable.panel);
       marketGrid.append(tile);
     });
     market.append(marketGrid);
@@ -429,7 +433,7 @@ export function mountDashboard(root) {
       const horse = node("div", "nr-horse");
       const identity = node("div");
       const marketRank = view.marketComplete ? view.marketRanks.get(runner.number) : null;
-      const expandable = profilesEnabled && (index < 2 || runner.selections.length) ?
+      const expandable = profilesEnabled && runner.profile_runner_id ?
         horseProfileControl(document.createTextNode(runner.name), "pro", view.id, runner.profile_runner_id || "") : null;
       identity.append(expandable ? expandable.button : node("strong", "", runner.name),
         node("small", "nr-muted", `#${runner.number}` + (marketRank ? ` · Market #${marketRank}` : "")));
@@ -464,12 +468,39 @@ export function mountDashboard(root) {
       more.append(node("summary", "", `Other published selections in this race (${others.length})`));
       for (const runner of others) {
         const entry = node("div");
-        const expandable = profilesEnabled ?
+        const expandable = profilesEnabled && runner.profile_runner_id ?
           horseProfileControl(document.createTextNode(`#${runner.number} ${runner.name}`),
             "pro", view.id, runner.profile_runner_id || "") : null;
         entry.append(expandable ? expandable.button : node("strong", "", `#${runner.number} ${runner.name}`),
           badges(runner, false));
         runner.selections.forEach(selection => entry.append(node("small", "nr-advice", `${selection.system}: ${selection.advice}`)));
+        if (expandable) entry.append(expandable.panel);
+        more.append(entry);
+      }
+      picks.append(more);
+    }
+    const remaining = view.runners.filter(runner => !runner.selections.length &&
+      !view.model.some(model => model.number === runner.number));
+    if (remaining.length) {
+      const more = node("details", "nr-other-selections");
+      more.append(node("summary", "", `Other runners (${remaining.length})`));
+      for (const runner of remaining) {
+        const entry = node("div");
+        const horse = node("div", "nr-horse");
+        const identity = node("div");
+        const expandable = profilesEnabled && runner.profile_runner_id ?
+          horseProfileControl(document.createTextNode(`#${runner.number} ${runner.name}`),
+            "pro", view.id, runner.profile_runner_id) : null;
+        identity.append(expandable ? expandable.button : node("strong", "", `#${runner.number} ${runner.name}`),
+          node("small", "nr-muted", Number.isFinite(runner.win_probability) ?
+            `Model ${(runner.win_probability * 100).toFixed(1)}% · TrackIQ rank #${view.modelRanks.get(runner.number)}` :
+            "No verified TrackIQ rating"),
+          node("small", "nr-muted", view.marketComplete && view.marketRanks.has(runner.number) ?
+            `Market #${view.marketRanks.get(runner.number)} · WIN $${runner.win.price.toFixed(2)}` :
+            runner.win ? `WIN $${runner.win.price.toFixed(2)}` : "No fresh live WIN quote"),
+          node("small", "nr-muted", "No published system selection"));
+        horse.append(silk(runner), identity);
+        entry.append(horse);
         if (expandable) entry.append(expandable.panel);
         more.append(entry);
       }
