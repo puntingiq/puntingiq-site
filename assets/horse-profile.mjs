@@ -32,6 +32,8 @@ function addStyles() {
     .horse-profile-stat-group strong{margin:0 0 4px}
     .horse-profile-stat{display:flex;justify-content:space-between;gap:8px}
     .horse-profile-stat span:last-child{text-align:right}
+    .horse-profile-stat-subheading{display:block;color:#d4e7fa;font-weight:700;margin:8px 0 2px}
+    .horse-profile-record-key{color:#bdcfe1;font-size:11px}
     .horse-profile-note{color:#bdcfe1}
     .horse-profile-long-form{margin-top:12px!important}
     .horse-profile-long-form>summary{font-weight:700}
@@ -65,35 +67,48 @@ function renderProfile(panel, profile) {
   ];
   const assessment = profile.assessment.filter(line => !repeatedMetrics.some(([key, pattern]) =>
     typeof profile.metrics[key] === "number" && Number.isFinite(profile.metrics[key]) && pattern.test(line)));
-  const factors = Array.isArray(profile.factors) ? profile.factors.filter(factor => factor.tone !== "caution") :
+  const selectionDetails = Array.isArray(profile.factors) ? assessment.filter(line =>
+    /^(?:System Bet|Best Bet|Value Edge|Value Hunt|Top Pick|Founder's Premium|Trophy Horses?|Elite Winner)\b/i.test(line)) : [];
+  const factors = Array.isArray(profile.factors) ? profile.factors.filter(factor =>
+    factor.tone !== "caution" && !selectionDetails.includes(factor.text)) :
     assessment.map(text => ({ tone: "neutral", text }));
   if (factors.length) {
     banner.append(item("strong", "", "Why this horse?"));
-    factors.forEach(factor => banner.append(item("p", `horse-profile-factor-${factor.tone}`, factor.text)));
+    factors.slice(0, 3).forEach(factor => banner.append(item("p", `horse-profile-factor-${factor.tone}`, factor.text)));
+  }
+  if (Array.isArray(profile.factors)) {
+    if (selectionDetails.length) {
+      const details = item("details");
+      details.append(item("summary", "", "Published selection details"));
+      selectionDetails.forEach(line => details.append(item("p", "", line)));
+      banner.append(details);
+    }
   }
   panel.replaceChildren(banner);
   const cautions = Array.isArray(profile.factors) ? profile.factors.filter(factor => factor.tone === "caution") : [];
   if (cautions.length) {
     panel.append(item("strong", "", "Factors to watch"));
-    cautions.slice(0, 3).forEach(factor => panel.append(item("p", "horse-profile-factor-caution", factor.text)));
+    cautions.slice(0, 2).forEach(factor => panel.append(item("p", "horse-profile-factor-caution", factor.text)));
   }
-  if (profile.summary) {
+  if (profile.summary && !factors.some(factor => profile.summary.startsWith(factor.text))) {
     panel.append(item("strong", "", "PuntingIQ assessment"), item("p", "", profile.summary));
   }
   panel.append(item("strong", "", profile.statistics ? "Form & statistics" : "Form and conditions"));
   if (profile.statistics) renderStatistics(panel, profile.statistics);
-  profile.context.forEach(line => panel.append(item("p", "", line)));
-  if (profile.details.length) panel.append(item("p", "", profile.details.join(" · ")));
-  if (profile.racecard_comment) {
-    panel.append(item("strong", "", "RacingAPI racecard comment"),
-      item("p", "", profile.racecard_comment));
+  if (!profile.statistics) {
+    profile.context.forEach(line => panel.append(item("p", "", line)));
+    if (profile.details.length) panel.append(item("p", "", profile.details.join(" · ")));
   }
   const longForm = item("details", "horse-profile-long-form");
   longForm.append(item("summary", "", "Long form"));
+  if (profile.racecard_comment) {
+    longForm.append(item("strong", "", "RacingAPI racecard comment"),
+      item("p", "", profile.racecard_comment));
+  }
   if (!profile.recent_runs.length) longForm.append(item("p", "", "No verified prior race history available."));
   profile.recent_runs.forEach(run => {
     const detail = item("details");
-    detail.append(item("summary", "", run.summary), item("p", "", run.detail));
+    detail.append(item("summary", "", formatRunSummary(run)), item("p", "", run.detail));
     if (run.position !== undefined) {
       detail.append(item("p", "", `Field size: N/A · Days since previous start: ${
         run.days_since_previous ?? "N/A"} · Starting price: ${run.starting_price || "N/A"}`));
@@ -102,6 +117,20 @@ function renderProfile(panel, profile) {
     longForm.append(detail);
   });
   panel.append(longForm);
+}
+
+function formatRunSummary(run) {
+  const match = /^(\d{4}-\d{2}-\d{2})(?:T\S+)? · (.+) R(\d+) · position (\d+)$/.exec(run.summary);
+  if (!match) return run.summary;
+  const position = Number(match[4]);
+  const suffix = position % 100 >= 11 && position % 100 <= 13 ? "th" :
+    ({ 1: "st", 2: "nd", 3: "rd" }[position % 10] || "th");
+  const date = new Date(`${match[1]}T00:00:00Z`);
+  const formattedDate = Number.isNaN(date.getTime()) ? match[1] :
+    new Intl.DateTimeFormat("en-AU", { day: "numeric", month: "short", year: "numeric",
+      timeZone: "UTC" }).format(date);
+  return [`${match[2]} R${match[3]}`, `${position}${suffix}`, formattedDate,
+    ...[run.distance, run.condition, run.race_class].filter(Boolean)].join(" | ");
 }
 
 function formatRecord(record) {
@@ -113,10 +142,15 @@ function renderStatistics(panel, stats) {
   const grid = item("div", "horse-profile-grid");
   const rate = value => typeof value === "number" && Number.isFinite(value) ? `${value.toFixed(1)}%` : "N/A";
   const show = value => value === null || value === undefined || value === "" ? "N/A" : String(value);
-  const group = (title, rows) => {
+  const group = (title, rows, key = "") => {
     const box = item("div", "horse-profile-stat-group");
     box.append(item("strong", "", title));
+    if (key) box.append(item("p", "horse-profile-record-key", key));
     rows.forEach(([label, value]) => {
+      if (value === null) {
+        box.append(item("span", "horse-profile-stat-subheading", label));
+        return;
+      }
       const row = item("div", "horse-profile-stat");
       row.append(item("span", "", label), item("span", "", value));
       box.append(row);
@@ -124,8 +158,9 @@ function renderStatistics(panel, stats) {
     grid.append(box);
   };
   group("Recorded career", [
-    ["Starts: 1st-2nd-3rd", formatRecord(stats.career)],
-    ["Win", rate(stats.career?.win_rate)], ["Place", rate(stats.career?.place_rate)],
+    ["Starts", show(stats.career?.starts)], ["Wins", show(stats.career?.wins)],
+    ["Seconds", show(stats.career?.seconds)], ["Thirds", show(stats.career?.thirds)],
+    ["Win rate", rate(stats.career?.win_rate)], ["Place rate", rate(stats.career?.place_rate)],
   ]);
   group("Conditions", [
     ["Track", formatRecord(stats.track)], ["Distance", formatRecord(stats.distance)],
@@ -133,19 +168,28 @@ function renderStatistics(panel, stats) {
     ["Track / distance", formatRecord(stats.track_distance)],
     ...["firm", "good", "soft", "heavy", "synthetic"].map(key =>
       [key[0].toUpperCase() + key.slice(1), formatRecord(stats.conditions[key])]),
-  ]);
+  ], "Record format: starts : wins-seconds-thirds");
   group("Race profile", [
     ["Age", show(stats.race.age)], ["Sex", show(stats.race.sex)],
     ["Barrier", show(stats.race.barrier)], ["Weight", show(stats.race.weight)],
     ["Jockey", show(stats.race.jockey)], ["Trainer", show(stats.race.trainer)],
     ["Days since last start", show(stats.race.days_since_last_start)],
+    ["Distance", show(stats.race.distance)], ["Track condition", show(stats.race.condition)],
+    ...[["Recent form (oldest first)", "recent_form"], ["Recent distances (oldest first)", "recent_distances"],
+      ["Race grade", "race_class"],
+      ["Last-start grade", "previous_class"], ["Last-start weight", "previous_weight"],
+      ["Last-start distance", "previous_distance"], ["Last-start condition", "previous_condition"]]
+      .filter(([, key]) => Object.hasOwn(stats.race, key))
+      .map(([label, key]) => [label, show(stats.race[key])]),
   ]);
   const connectionRows = [];
   for (const role of ["jockey", "trainer"]) {
     const label = role[0].toUpperCase() + role.slice(1);
     const record = stats.connections[role];
-    connectionRows.push([`${label} starts: 1st-2nd-3rd`, formatRecord(record)],
-      [`${label} win`, rate(record?.win_rate)], [`${label} place`, rate(record?.place_rate)]);
+    connectionRows.push([`${label}: ${show(stats.race[role])}`, null],
+      ["Starts", show(record?.starts)], ["Wins", show(record?.wins)],
+      ["Seconds", show(record?.seconds)], ["Thirds", show(record?.thirds)],
+      ["Win rate", rate(record?.win_rate)], ["Place rate", rate(record?.place_rate)]);
   }
   group("Connections · prior 12 months", connectionRows);
   panel.append(item("p", "horse-profile-note",
