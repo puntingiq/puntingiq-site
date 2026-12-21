@@ -1,4 +1,4 @@
-import { businessDate } from "./next-race.mjs?v=7";
+import { businessDate } from "./next-race.mjs?v=8";
 
 export const SECTIONS = {
   "best-bets": "Best Bets", "elite-winners": "Elite Winners", "system-bets": "System Bets",

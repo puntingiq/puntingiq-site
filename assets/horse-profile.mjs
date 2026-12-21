@@ -61,7 +61,7 @@ function addStyles() {
   document.head.append(style);
 }
 
-function renderProfile(panel, profile) {
+function renderProfile(panel, profile, sourceRow) {
   if (!Array.isArray(profile.assessment) || !Array.isArray(profile.context) ||
       !Array.isArray(profile.details) || !Array.isArray(profile.recent_runs) ||
       !profile.metrics || typeof profile.metrics !== "object") {
@@ -115,6 +115,7 @@ function renderProfile(panel, profile) {
     verdict.append(item("strong", "", "PUNTINGIQ VERDICT"), item("p", "", profile.summary));
     panel.append(verdict);
   }
+  const selectionStatuses = [];
   if (Array.isArray(profile.published_selections)) {
     profile.published_selections.forEach(selection => {
       const classes = {
@@ -137,8 +138,11 @@ function renderProfile(panel, profile) {
           (!selection.bet_type && !selection.bet || /\bPLACE\b/i.test(selection.bet || selection.bet_type))) {
         odds.push(`PUBLISHED PLACE ODDS $${selection.place_odds.toFixed(2)}`);
       }
-      strip.append(item("strong", "", title), item("p", "",
-        [selection.scratched ? "SCRATCHED — NO BET" : "", bet, ...odds].filter(Boolean).join(" | ")));
+      const status = item("span");
+      selectionStatuses.push({ status, scratched: selection.scratched });
+      const details = item("p");
+      details.append(status, item("span", "", [bet, ...odds].join(" | ")));
+      strip.append(item("strong", "", title), details);
       panel.append(strip);
     });
   }
@@ -166,6 +170,11 @@ function renderProfile(panel, profile) {
     longForm.append(detail);
   });
   panel.append(longForm);
+  const updateSelectionStatus = () => selectionStatuses.forEach(({ status, scratched }) => {
+    status.textContent = scratched || sourceRow?.dataset?.scratched === "true" ? "SCRATCHED — NO BET | " : "";
+  });
+  updateSelectionStatus();
+  return updateSelectionStatus;
 }
 
 function formatRunSummary(run) {
@@ -279,7 +288,7 @@ async function loadProfile(tier, raceId, runnerId) {
   return profileCache.get(key);
 }
 
-export function horseProfileControl(label, tier, raceId, runnerId) {
+export function horseProfileControl(label, tier, raceId, runnerId, sourceRow = null) {
   addStyles();
   const button = item("button", "horse-profile-button");
   button.type = "button";
@@ -287,6 +296,12 @@ export function horseProfileControl(label, tier, raceId, runnerId) {
   button.setAttribute("aria-expanded", "false");
   const panel = item("div", "horse-profile-panel");
   panel.hidden = true;
+  let updateSelectionStatus = () => {};
+  if (sourceRow) {
+    new MutationObserver(() => updateSelectionStatus()).observe(sourceRow, {
+      attributes: true, attributeFilter: ["data-scratched"],
+    });
+  }
   button.addEventListener("click", async () => {
     panel.hidden = !panel.hidden;
     button.setAttribute("aria-expanded", String(!panel.hidden));
@@ -295,7 +310,7 @@ export function horseProfileControl(label, tier, raceId, runnerId) {
     panel.textContent = "Loading saved horse profile…";
     try {
       const profile = await loadProfile(tier, String(raceId), String(runnerId));
-      renderProfile(panel, profile);
+      updateSelectionStatus = renderProfile(panel, profile, sourceRow);
       panel.dataset.loaded = "true";
     } catch (error) {
       panel.textContent = error.message;
@@ -315,9 +330,9 @@ function mountBriefProfiles() {
     if (identity.dataset.horseProfileMounted === "true") return;
     const name = identity.querySelector("strong");
     if (!name) return;
-    const { button, panel } = horseProfileControl(name.cloneNode(true), tier,
-      identity.dataset.profileRace, identity.dataset.profileRunner);
     const row = identity.closest("tr");
+    const { button, panel } = horseProfileControl(name.cloneNode(true), tier,
+      identity.dataset.profileRace, identity.dataset.profileRunner, row);
     const table = row?.closest("table");
     if (row && table) {
       const detailsRow = item("tr", "horse-profile-details-row");
