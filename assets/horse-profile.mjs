@@ -20,7 +20,8 @@ function addStyles() {
     .horse-profile-panel p{margin:5px 0}
     .horse-profile-panel details{margin:6px 0}
     .horse-profile-panel summary{cursor:pointer;color:#a8ddff}
-    .horse-profile-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px;padding:12px;border:1px solid #6c91bd;border-radius:8px;background:#1a3451}
+    .horse-profile-banner{margin-bottom:12px;padding:12px;border:1px solid #6c91bd;border-radius:8px;background:#1a3451}
+    .horse-profile-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
     .horse-profile-metric-label{display:block;color:#c5ddf6;font-size:10px;font-weight:700;line-height:1.3}
     .horse-profile-metric-value{display:block;margin-top:3px;color:#fff;font-size:17px;font-weight:700}
   `;
@@ -33,6 +34,7 @@ function renderProfile(panel, profile) {
       !profile.metrics || typeof profile.metrics !== "object") {
     throw new Error("The saved profile is incomplete.");
   }
+  const banner = item("div", "horse-profile-banner");
   const metrics = item("div", "horse-profile-metrics");
   for (const [label, value, percent] of [
     ["WIN %", profile.metrics.win_probability, true],
@@ -44,8 +46,19 @@ function renderProfile(panel, profile) {
       item("span", "horse-profile-metric-value", formatProfileMetric(value, percent)));
     metrics.append(metric);
   }
-  panel.replaceChildren(metrics, item("strong", "", "Why this horse?"));
-  profile.assessment.forEach(line => panel.append(item("p", "", line)));
+  banner.append(metrics);
+  const repeatedMetrics = [
+    ["win_probability", /^Model win chance: [-+]?\d+(?:\.\d+)?%\.$/],
+    ["place_probability", /^Model place chance: [-+]?\d+(?:\.\d+)?%\.$/],
+    ["model_rating", /^Model rating: [-+]?\d+(?:\.\d+)?\.$/],
+  ];
+  const assessment = profile.assessment.filter(line => !repeatedMetrics.some(([key, pattern]) =>
+    typeof profile.metrics[key] === "number" && Number.isFinite(profile.metrics[key]) && pattern.test(line)));
+  if (assessment.length) {
+    banner.append(item("strong", "", "Why this horse?"));
+    assessment.forEach(line => banner.append(item("p", "", line)));
+  }
+  panel.replaceChildren(banner);
   panel.append(item("strong", "", "Form and conditions"));
   profile.context.forEach(line => panel.append(item("p", "", line)));
   if (profile.details.length) panel.append(item("p", "", profile.details.join(" · ")));
@@ -61,7 +74,6 @@ function renderProfile(panel, profile) {
     if (run.comment) detail.append(item("p", "", `RacingAPI result comment: ${run.comment}`));
     panel.append(detail);
   });
-  panel.append(item("p", "", "Morning assessment only. Recheck scratchings, conditions and prices before betting."));
 }
 
 export function formatProfileMetric(value, percent) {
