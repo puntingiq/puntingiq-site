@@ -1,4 +1,5 @@
 const profileCache = new Map();
+const observedProfileTables = new WeakSet();
 
 function item(tag, className = "", text) {
   const element = document.createElement(tag);
@@ -14,8 +15,11 @@ function addStyles() {
   style.textContent = `
     .horse-profile-button{background:none;border:0;padding:0;color:#a8ddff;font:inherit;font-weight:700;text-decoration:underline;text-align:left;cursor:pointer}
     .horse-profile-button:focus-visible{outline:3px solid #76a9ff;outline-offset:3px}
-    .horse-profile-panel{grid-column:1/-1;min-width:0;margin-top:10px;padding:12px;border:1px solid #405776;border-radius:8px;background:#101d2e;color:#edf3ff;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+    .horse-profile-panel{grid-column:1/-1;min-width:0;margin-top:10px;padding:12px;border:1px solid #405776;border-radius:8px;background:#101d2e;color:#edf3ff;font-size:12px;line-height:1.55;overflow-wrap:anywhere;container-type:inline-size}
     .horse-profile-panel[hidden]{display:none}
+    .horse-profile-details-row[hidden]{display:none}
+    .horse-profile-details-row>td{padding:0}
+    .horse-profile-details-row .horse-profile-panel{position:sticky;left:0;box-sizing:border-box;width:100%;max-width:var(--horse-profile-viewport-width,100%);margin:0}
     .horse-profile-panel strong{display:block;color:#d4e7fa;margin:10px 0 4px}
     .horse-profile-panel p{margin:5px 0}
     .horse-profile-panel details{margin:6px 0}
@@ -27,7 +31,9 @@ function addStyles() {
     .horse-profile-factor-positive{color:#9fe0bb}
     .horse-profile-factor-caution{color:#f2cc82}
     .horse-profile-factor-neutral{color:#d4e7fa}
-    .horse-profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+    .horse-profile-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    @container (max-width:760px){.horse-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @container (max-width:460px){.horse-profile-grid{grid-template-columns:minmax(0,1fr)}}
     .horse-profile-stat-group{min-width:0;padding:8px;border:1px solid #405776;border-radius:6px}
     .horse-profile-stat-group strong{margin:0 0 4px}
     .horse-profile-stat{display:flex;justify-content:space-between;gap:8px}
@@ -262,12 +268,46 @@ function mountBriefProfiles() {
   const tier = script?.dataset.profileTier;
   if (!["starter", "value", "pro"].includes(tier)) return;
   document.querySelectorAll(".runner-identity[data-profile-race][data-profile-runner]").forEach(identity => {
+    if (identity.dataset.horseProfileMounted === "true") return;
     const name = identity.querySelector("strong");
     if (!name) return;
     const { button, panel } = horseProfileControl(name.cloneNode(true), tier,
       identity.dataset.profileRace, identity.dataset.profileRunner);
+    const row = identity.closest("tr");
+    const table = row?.closest("table");
+    if (row && table) {
+      const detailsRow = item("tr", "horse-profile-details-row");
+      const cell = item("td");
+      detailsRow.hidden = true;
+      cell.append(panel);
+      detailsRow.append(cell);
+      const updateSpan = () => {
+        cell.colSpan = Array.from(row.cells).reduce((total, current) => total + current.colSpan, 0);
+      };
+      updateSpan();
+      new MutationObserver(updateSpan).observe(row, { childList: true });
+      const wrapper = table.parentElement;
+      if (wrapper && !observedProfileTables.has(wrapper)) {
+        observedProfileTables.add(wrapper);
+        const updateWidth = () => {
+          if (wrapper.clientWidth) {
+            wrapper.style.setProperty("--horse-profile-viewport-width", `${wrapper.clientWidth}px`);
+          }
+        };
+        updateWidth();
+        if (typeof ResizeObserver !== "undefined") new ResizeObserver(updateWidth).observe(wrapper);
+        else window.addEventListener("resize", updateWidth);
+      }
+      button.addEventListener("click", () => {
+        updateSpan();
+        detailsRow.hidden = panel.hidden;
+      });
+      row.after(detailsRow);
+    } else {
+      name.after(panel);
+    }
     name.replaceWith(button);
-    button.after(panel);
+    identity.dataset.horseProfileMounted = "true";
   });
 }
 
