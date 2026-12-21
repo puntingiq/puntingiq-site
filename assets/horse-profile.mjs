@@ -34,6 +34,13 @@ function addStyles() {
     .horse-profile-verdict{margin-top:10px;padding:12px;border:1px solid #527aa6;border-radius:8px;background:#172e49;color:#fff}
     .horse-profile-panel .horse-profile-verdict strong{margin:0 0 4px;color:#fff}
     .horse-profile-panel .horse-profile-verdict p{margin:0;color:#fff}
+    .horse-profile-selection{margin-top:8px;padding:8px 12px;border:1px solid #6c91bd;border-left:4px solid #6c91bd;border-radius:6px;background:#172b40}
+    .horse-profile-selection.value-edge{border-left-color:#58c99a}
+    .horse-profile-selection.system-bets{border-left-color:#76a9ff}
+    .horse-profile-selection.best-bets{border-left-color:#e7bc6c}
+    .horse-profile-selection.founders-premium{border-left-color:#bca2ed}
+    .horse-profile-panel .horse-profile-selection strong{margin:0 0 2px;color:#fff;font-size:11px}
+    .horse-profile-panel .horse-profile-selection p{margin:0}
     .horse-profile-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
     @container (max-width:760px){.horse-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @container (max-width:460px){.horse-profile-grid{grid-template-columns:minmax(0,1fr)}}
@@ -107,6 +114,33 @@ function renderProfile(panel, profile) {
     const verdict = item("div", "horse-profile-verdict");
     verdict.append(item("strong", "", "PUNTINGIQ VERDICT"), item("p", "", profile.summary));
     panel.append(verdict);
+  }
+  if (Array.isArray(profile.published_selections)) {
+    profile.published_selections.forEach(selection => {
+      const classes = {
+        "Value Edge": "value-edge", "Best Bets": "best-bets",
+        "System Bets": "system-bets", "Founder's Premium": "founders-premium",
+      };
+      if (!classes[selection.system]) return;
+      const strip = item("div", `horse-profile-selection ${classes[selection.system]}`);
+      const title = `PUBLISHED ${selection.system.toUpperCase()} SELECTION`;
+      const units = typeof selection.units === "number" ?
+        `${selection.units} UNIT${selection.units === 1 ? "" : "S"}` : "Units not recorded";
+      const bet = selection.bet ?
+        (/\d+(?:\.\d+)?\s*(?:u\b|units?\b)/i.test(selection.bet) ?
+          selection.bet : `${units} ${selection.bet}`) :
+        `${units} ${selection.bet_type || "Bet type not recorded"}`;
+      const odds = [];
+      if (typeof selection.win_odds === "number") odds.push(`PUBLISHED WIN ODDS $${selection.win_odds.toFixed(2)}`);
+      else odds.push("Published WIN odds not recorded");
+      if (typeof selection.place_odds === "number" &&
+          (!selection.bet_type && !selection.bet || /\bPLACE\b/i.test(selection.bet || selection.bet_type))) {
+        odds.push(`PUBLISHED PLACE ODDS $${selection.place_odds.toFixed(2)}`);
+      }
+      strip.append(item("strong", "", title), item("p", "",
+        [selection.scratched ? "SCRATCHED — NO BET" : "", bet, ...odds].filter(Boolean).join(" | ")));
+      panel.append(strip);
+    });
   }
   panel.append(item("strong", "", profile.statistics ? "Form & statistics" : "Form and conditions"));
   if (profile.statistics) renderStatistics(panel, profile.statistics);
