@@ -1,5 +1,5 @@
 import { VENUE_FAMILIES } from "./venue-aliases.mjs";
-import { horseProfileControl } from "./horse-profile.mjs?v=9";
+import { horseProfileControl } from "./horse-profile.mjs?v=10";
 
 export function businessDate(now = Date.now()) {
   const parts = new Intl.DateTimeFormat("en-CA", {

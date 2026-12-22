@@ -67,6 +67,30 @@ function renderProfile(panel, profile, sourceRow) {
       !profile.metrics || typeof profile.metrics !== "object") {
     throw new Error("The saved profile is incomplete.");
   }
+  const writeups = Array.isArray(profile.selection_writeups) ? profile.selection_writeups : [];
+  panel.replaceChildren();
+  if (writeups.length) {
+    const human = item("div", "horse-profile-verdict");
+    human.append(item("strong", "", "WHY THIS HORSE?"));
+    const displayed = new Set();
+    writeups.forEach(writeup => {
+      human.append(item("strong", "", writeup.system));
+      writeup.paragraphs.forEach(text => {
+        if (!displayed.has(text)) human.append(item("p", "", text));
+        displayed.add(text);
+      });
+    });
+    (profile.selection_context || []).forEach(text => human.append(item("p", "", text)));
+    if (profile.recent_runs.length) {
+      human.append(item("strong", "", "Recent runs"));
+      profile.recent_runs.slice(0, 5).forEach(run => human.append(item("p", "", run.detail)));
+    }
+    if (profile.ai_comparison) {
+      human.append(item("strong", "", "AI Race-by-Race comparison"),
+        item("p", "", profile.ai_comparison));
+    }
+    panel.append(human);
+  }
   const banner = item("div", "horse-profile-banner");
   const metrics = item("div", "horse-profile-metrics");
   for (const [label, value, percent] of [
@@ -94,18 +118,18 @@ function renderProfile(panel, profile, sourceRow) {
     assessment.map(text => ({ tone: "neutral", text }));
   const factors = supportingFactors.filter(factor => !profile.summary?.startsWith(factor.text));
   if (factors.length) {
-    banner.append(item("strong", "", "Why this horse?"));
+    banner.append(item("strong", "", writeups.length ? "Additional form and model factors" : "Why this horse?"));
     factors.slice(0, 3).forEach(factor => banner.append(item("p", `horse-profile-factor-${factor.tone}`, factor.text)));
   }
   if (Array.isArray(profile.factors)) {
-    if (selectionDetails.length) {
+    if (selectionDetails.length && !writeups.length) {
       const details = item("details");
       details.append(item("summary", "", "Published selection details"));
       selectionDetails.forEach(line => details.append(item("p", "", line)));
       banner.append(details);
     }
   }
-  panel.replaceChildren(banner);
+  panel.append(banner);
   const cautions = Array.isArray(profile.factors) ? profile.factors.filter(factor => factor.tone === "caution") : [];
   if (cautions.length) {
     panel.append(item("strong", "", "Factors to watch"));
@@ -113,7 +137,8 @@ function renderProfile(panel, profile, sourceRow) {
   }
   if (profile.summary) {
     const verdict = item("div", "horse-profile-verdict");
-    verdict.append(item("strong", "", "PUNTINGIQ VERDICT"), item("p", "", profile.summary));
+    verdict.append(item("strong", "", writeups.length ? "AI MODEL ASSESSMENT" : "PUNTINGIQ VERDICT"),
+      item("p", "", profile.summary));
     panel.append(verdict);
   }
   const selectionStatuses = [];

@@ -1,5 +1,9 @@
 # puntingiq-site
 
+Best Bets and System Bets profiles lead with their recorded selection checks,
+barrier evidence and preview-style form context. They compare the selection with
+the published morning AI Race-by-Race pick for all tiers; other profiles are unchanged.
+
 ## Next Race coverage
 
 Next Race displays live races matched to today's TrackIQ export. Live listings
