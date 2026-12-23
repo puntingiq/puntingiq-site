@@ -57,6 +57,33 @@ function addStyles() {
     .horse-profile-panel .horse-profile-run:nth-of-type(even){background:#1b2c43}
     .horse-profile-run>summary{padding:5px 8px;line-height:1.4}
     .horse-profile-panel .horse-profile-run>p{margin:6px 8px}
+    .selection-analysis{display:grid;gap:12px}
+    .selection-analysis>*{min-width:0}
+    .sa-header,.sa-verdict,.sa-section{padding:16px;border:1px solid #405776;border-radius:10px;background:#17283f}
+    .sa-header{background:linear-gradient(120deg,#203f61,#14273e)}
+    .sa-header-top{display:flex;align-items:center;gap:14px}
+    .sa-silk{width:48px;height:55px;object-fit:contain;flex:none}
+    .horse-profile-panel .sa-eyebrow{margin:0;color:#a8ddff;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+    .horse-profile-panel .sa-name{margin:2px 0;color:#fff;font-size:21px;line-height:1.2}
+    .sa-badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+    .sa-badge{padding:3px 8px;border-radius:4px;background:#315879;color:#fff;font-size:10px;font-weight:700;letter-spacing:.04em}
+    .sa-badge.best-bets{background:#755b2f}
+    .horse-profile-panel .sa-heading{margin:0 0 8px;color:#fff;font-size:15px;line-height:1.3}
+    .sa-verdict{border-left:4px solid #e7bc6c;background:#1a304a}
+    .horse-profile-panel .sa-verdict p{margin:6px 0;line-height:1.65}
+    .sa-odds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:7px;margin-top:12px}
+    .sa-odds-card,.sa-compare-card,.sa-factor,.sa-run,.sa-performance-card{min-width:0;padding:10px;border:1px solid #405776;border-radius:7px;background:#102238}
+    .horse-profile-panel .sa-odds-card strong,.horse-profile-panel .sa-factor strong,.horse-profile-panel .sa-compare-card strong,.horse-profile-panel .sa-performance-card strong{margin:0 0 4px;color:#fff}
+    .sa-factor-grid,.sa-comparison,.sa-performance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .sa-factor-status{display:block;color:#a8ddff;font-size:10px;text-transform:uppercase}
+    .sa-factor-status.not-qualified{color:#f2cc82}
+    .sa-factor-status.not-assessed,.sa-factor-status.not-recorded{color:#bdcfe1}
+    .horse-profile-panel .sa-factor p,.horse-profile-panel .sa-run p,.horse-profile-panel .sa-compare-card p,.horse-profile-panel .sa-performance-card p{margin:4px 0}
+    .sa-runs{display:grid;gap:6px}
+    .sa-note{color:#bdcfe1;font-size:11px;line-height:1.5}
+    .sa-performance-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px}
+    .sa-secondary{margin-top:0!important}
+    @container (max-width:500px){.sa-factor-grid,.sa-comparison,.sa-performance-grid{grid-template-columns:minmax(0,1fr)}}
   `;
   document.head.append(style);
 }
@@ -67,6 +94,7 @@ function renderProfile(panel, profile, sourceRow) {
       !profile.metrics || typeof profile.metrics !== "object") {
     throw new Error("The saved profile is incomplete.");
   }
+  if (profile.selection_analysis) return renderSelectionAnalysis(panel, profile, sourceRow);
   const writeups = Array.isArray(profile.selection_writeups) ? profile.selection_writeups : [];
   panel.replaceChildren();
   if (writeups.length) {
@@ -201,6 +229,165 @@ function renderProfile(panel, profile, sourceRow) {
   });
   updateSelectionStatus();
   return updateSelectionStatus;
+}
+
+function renderSelectionAnalysis(panel, profile, sourceRow) {
+  const analysis = profile.selection_analysis;
+  const runner = analysis.runner;
+  const race = profile.statistics?.race || {};
+  const selected = (profile.published_selections || []).filter(selection =>
+    ["Best Bets", "System Bets"].includes(selection.system));
+  const root = item("article", "selection-analysis");
+  const header = item("header", "sa-header");
+  const top = item("div", "sa-header-top");
+  if (/^https:\/\//i.test(runner.silk_url || "")) {
+    const silk = item("img", "sa-silk");
+    silk.src = runner.silk_url;
+    silk.alt = "";
+    silk.loading = "lazy";
+    top.append(silk);
+  }
+  const identity = item("div");
+  identity.append(item("p", "sa-eyebrow", [runner.venue, runner.race_number ? `Race ${runner.race_number}` : ""]
+    .filter(Boolean).join(" | ")),
+  item("h3", "sa-name", `${runner.number ? `#${runner.number} ` : ""}${runner.horse}`));
+  const badges = item("div", "sa-badges");
+  profile.selection_writeups.forEach(writeup => badges.append(item("span",
+    `sa-badge ${writeup.system === "Best Bets" ? "best-bets" : "system-bets"}`,
+    writeup.system === "Best Bets" ? "BEST BET" : "SYSTEM BET")));
+  identity.append(badges, item("p", "", [
+    race.jockey && `Jockey: ${race.jockey}`, race.trainer && `Trainer: ${race.trainer}`,
+    race.barrier && `Barrier: ${race.barrier}`,
+  ].filter(Boolean).join(" · ")));
+  top.append(identity);
+  header.append(top);
+  const statuses = [];
+  if (selected.length) {
+    const odds = item("div", "sa-odds");
+    selected.forEach(selection => {
+      const card = item("div", "sa-odds-card");
+      const units = typeof selection.units === "number" ?
+        `${selection.units} unit${selection.units === 1 ? "" : "s"}` : "Units not recorded";
+      const bet = selection.bet ? (/\d+(?:\.\d+)?\s*(?:u\b|units?\b)/i.test(selection.bet) ?
+        selection.bet : `${units} ${selection.bet}`) :
+        `${units} ${selection.bet_type || "Bet type not recorded"}`;
+      const prices = [
+        typeof selection.win_odds === "number" ? `WIN $${selection.win_odds.toFixed(2)}` : "WIN price not recorded",
+        typeof selection.place_odds === "number" ? `PLACE $${selection.place_odds.toFixed(2)}` : "",
+      ].filter(Boolean).join(" · ");
+      const status = item("span");
+      statuses.push({ status, scratched: selection.scratched });
+      card.append(item("strong", "", `PUBLISHED ${selection.system.toUpperCase()}`),
+        status, item("p", "", prices), item("p", "", bet));
+      odds.append(card);
+    });
+    header.append(odds, item("p", "sa-note",
+      "Published prices and recommendations from the archived daily brief; publication time was not recorded."));
+  } else {
+    header.append(item("p", "sa-note", "Published odds and bet structure were not recorded."));
+  }
+  root.append(header);
+  const verdict = item("section", "sa-verdict");
+  verdict.append(item("h4", "sa-heading", "WHY WE LIKE THIS HORSE"));
+  analysis.verdict.forEach(text => verdict.append(item("p", "", text)));
+  (profile.factors || []).filter(factor => factor.tone === "caution" &&
+    !factor.text.startsWith("The morning price")).slice(0, 2)
+    .forEach(factor => verdict.append(item("p", "horse-profile-factor-caution", factor.text)));
+  root.append(verdict);
+
+  const factors = item("section", "sa-section");
+  factors.append(item("h4", "sa-heading", "KEY SELECTION FACTORS"));
+  const grid = item("div", "sa-factor-grid");
+  analysis.factors.forEach(factor => {
+    const card = item("div", "sa-factor");
+    card.append(item("strong", "", factor.name.toUpperCase()));
+    factor.statuses.forEach(status => card.append(item("span",
+      `sa-factor-status ${status.status.replaceAll(" ", "-")}`, `${status.system}: ${status.status}`)));
+    card.append(item("p", "", factor.evidence));
+    grid.append(card);
+  });
+  factors.append(grid, item("p", "sa-note",
+    "Qualification labels reflect recorded checks. Supporting statistics provide context and may differ from those used by the original check."));
+  root.append(factors);
+
+  const form = item("section", "sa-section");
+  form.append(item("h4", "sa-heading", "RECENT RACING FORM"));
+  const runs = item("div", "sa-runs");
+  if (!profile.recent_runs.length) runs.append(item("p", "sa-note", "No verified prior race history available."));
+  profile.recent_runs.slice(0, 5).forEach(run => {
+    const card = item("article", "sa-run");
+    card.append(item("strong", "", formatRunSummary(run)));
+    const details = [run.weight && `Weight ${run.weight}`, run.barrier && `Barrier ${run.barrier}`,
+      run.jockey && `Jockey ${run.jockey}`].filter(Boolean).join(" · ");
+    if (details) card.append(item("p", "", details));
+    if (run.comment) card.append(item("p", "", `Provider note recorded for this race: ${run.comment}`));
+    runs.append(card);
+  });
+  form.append(runs, item("p", "sa-note", "Most recent first. Provider notes may describe earlier form, not the result of that race."));
+  root.append(form);
+
+  const comparison = item("section", "sa-section");
+  comparison.append(item("h4", "sa-heading", "PUNTINGIQ SELECTION vs AI MODEL"));
+  const cards = item("div", "sa-comparison");
+  const human = item("div", "sa-compare-card");
+  human.append(item("strong", "", "PUNTINGIQ SELECTION"));
+  profile.selection_writeups.forEach(writeup => {
+    human.append(item("p", "", writeup.system === "Best Bets" ? "WHY THIS IS A BEST BET" : "WHY THIS IS A SYSTEM BET"));
+    writeup.paragraphs.filter(text => !text.startsWith("Barrier")).forEach(text => human.append(item("p", "", text)));
+  });
+  human.append(item("p", "sa-note", "Published odds and bet structures are shown above."));
+  const ai = item("div", "sa-compare-card");
+  ai.append(item("strong", "", "AI MODEL ASSESSMENT"),
+    item("p", "", runner.horse),
+    item("p", "", `Saved model rank: ${analysis.model_rank ?? "Not available"}`),
+    item("p", "", `WIN ${formatProfileMetric(profile.metrics.win_probability, true)} · PLACE ${
+      formatProfileMetric(profile.metrics.place_probability, true)} · Rating ${
+      formatProfileMetric(profile.metrics.model_rating, false)}`),
+    item("p", "sa-note", `Rank snapshot: ${analysis.model_snapshot_at}. Model values read at ${analysis.analysis_prepared_at}; original calculation time and model version were not recorded.`));
+  cards.append(human, ai);
+  comparison.append(cards, item("p", "", profile.ai_comparison || "AI comparison was not recorded."));
+  root.append(comparison);
+  if (analysis.performance) root.append(renderSelectionPerformance(analysis.performance));
+  const secondary = item("details", "sa-section sa-secondary");
+  secondary.append(item("summary", "", "More recorded statistics"));
+  if (profile.statistics) renderStatistics(secondary, profile.statistics);
+  root.append(secondary);
+  panel.replaceChildren(root);
+  const update = () => statuses.forEach(({ status, scratched }) => {
+    status.textContent = scratched || sourceRow?.dataset?.scratched === "true" ? "SCRATCHED — NO BET" : "";
+  });
+  update();
+  return update;
+}
+
+function renderSelectionPerformance(performance) {
+  const section = item("details", "sa-section");
+  section.append(item("summary", "", "HOW OUR SELECTION METHODS PERFORM"));
+  section.append(item("p", "sa-note",
+    `Hypothetical 1-unit WIN bets at archived prices, ${performance.start} to ${performance.end}; ${
+      performance.included_days} eligible days. Not actual member returns. Before deductions; dead heats are excluded. ` +
+      "Archive modification times were checked against recorded race start times; delivery itself is not independently verified."));
+  const grid = item("div", "sa-performance-grid");
+  for (const [key, label] of [["Best Bets", "BEST BETS"], ["System Bets", "SYSTEM BETS"],
+    ["Race Summary", "AI RACE-BY-RACE"]]) {
+    const data = performance.products[key];
+    const card = item("div", "sa-performance-card");
+    card.append(item("strong", "", label));
+    const stats = item("div", "sa-performance-stats");
+    for (const [name, value] of [
+      ["Selections", data.selections], ["Winners", data.wins], ["Win strike rate", `${data.win_rate}%`],
+      ["Top-three rate", `${data.place_rate}%`], ["Units staked", data.staked],
+      ["Units returned", data.returned.toFixed(2)], ["Net units", data.net.toFixed(2)], ["ROI", `${data.roi}%`],
+    ]) stats.append(item("span", "", name), item("span", "", String(value)));
+    card.append(stats, item("p", "sa-note", `Excluded records: ${data.excluded}`));
+    const reasons = Object.entries(data.excluded_reasons || {}).map(([reason, count]) => `${reason}: ${count}`);
+    if (reasons.length) card.append(item("p", "sa-note", reasons.join(" · ")));
+    grid.append(card);
+  }
+  section.append(grid, item("p", "sa-note",
+    `Excluded days with incomplete archives or unavailable archive timestamps: ${performance.excluded_days.length}${
+      performance.excluded_days.length ? ` (${performance.excluded_days.join(", ")})` : ""}. Top-three is not necessarily a paid place.`));
+  return section;
 }
 
 function formatRunSummary(run) {
