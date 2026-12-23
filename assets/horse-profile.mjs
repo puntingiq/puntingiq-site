@@ -83,6 +83,20 @@ function addStyles() {
     .sa-note{color:#bdcfe1;font-size:11px;line-height:1.5}
     .sa-performance-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px}
     .sa-secondary{margin-top:0!important}
+    .sa-premium-header{border:0;background:#1a3451}
+    .sa-premium-header .sa-verdict{margin-top:14px;padding:12px 0 0;border:0;border-top:1px solid #57718c;border-radius:0;background:transparent}
+    .sa-highlights{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+    .sa-highlight{padding:4px 8px;border-radius:4px;background:#214f45;color:#c5f7df;font-size:11px;font-weight:700}
+    .sa-risk{color:#f7d593}
+    .sa-intelligence,.sa-connections,.sa-filter-section{border:0;background:#17283f}
+    .sa-intelligence .sa-factor,.sa-connections .sa-factor{border:0;border-top:2px solid #526981;border-radius:0;background:transparent}
+    .sa-intelligence .sa-factor.positive{border-top-color:#6dc69a}
+    .sa-intelligence-label{color:#a7e8c2;font-size:10px;font-weight:700;text-transform:uppercase}
+    .sa-filter-row{padding:9px 0;border-bottom:1px solid #405776}
+    .sa-filter-row:last-child{border-bottom:0}
+    .sa-filter-status{display:block;color:#bdcfe1;font-size:11px}
+    .sa-filter-status.pass{color:#a7e8c2}
+    .sa-filter-status.fail{color:#ffb4a9}
     @container (max-width:500px){.sa-factor-grid,.sa-comparison,.sa-performance-grid{grid-template-columns:minmax(0,1fr)}}
   `;
   document.head.append(style);
@@ -233,12 +247,14 @@ function renderProfile(panel, profile, sourceRow) {
 
 function renderSelectionAnalysis(panel, profile, sourceRow) {
   const analysis = profile.selection_analysis;
+  const enhanced = Array.isArray(analysis.positives) && Array.isArray(analysis.intelligence) &&
+    Array.isArray(analysis.risks);
   const runner = analysis.runner;
   const race = profile.statistics?.race || {};
   const selected = (profile.published_selections || []).filter(selection =>
     ["Best Bets", "System Bets"].includes(selection.system));
   const root = item("article", "selection-analysis");
-  const header = item("header", "sa-header");
+  const header = item("header", enhanced ? "sa-header sa-premium-header" : "sa-header");
   const top = item("div", "sa-header-top");
   if (/^https:\/\//i.test(runner.silk_url || "")) {
     const silk = item("img", "sa-silk");
@@ -254,13 +270,25 @@ function renderSelectionAnalysis(panel, profile, sourceRow) {
   const badges = item("div", "sa-badges");
   profile.selection_writeups.forEach(writeup => badges.append(item("span",
     `sa-badge ${writeup.system === "Best Bets" ? "best-bets" : "system-bets"}`,
-    writeup.system === "Best Bets" ? "BEST BET" : "SYSTEM BET")));
+    `${writeup.system === "Best Bets" ? "BEST BET" : "SYSTEM BET"}${enhanced ? " | QUALIFIED" : ""}`)));
   identity.append(badges, item("p", "", [
     race.jockey && `Jockey: ${race.jockey}`, race.trainer && `Trainer: ${race.trainer}`,
     race.barrier && `Barrier: ${race.barrier}`,
   ].filter(Boolean).join(" · ")));
   top.append(identity);
   header.append(top);
+  if (enhanced) {
+    const verdict = item("section", "sa-verdict");
+    verdict.append(item("h4", "sa-heading", "PUNTINGIQ VERDICT"),
+      item("p", "", analysis.verdict[0]));
+    if (analysis.positives.length) {
+      const highlights = item("div", "sa-highlights");
+      analysis.positives.forEach(positive => highlights.append(item("span", "sa-highlight", `✓ ${positive.label}`)));
+      verdict.append(highlights);
+    }
+    if (analysis.risks.length) verdict.append(item("p", "sa-risk", `TO WATCH: ${analysis.risks.slice(0, 2).join(" ")}`));
+    header.append(verdict);
+  }
   const statuses = [];
   if (selected.length) {
     const odds = item("div", "sa-odds");
@@ -287,28 +315,46 @@ function renderSelectionAnalysis(panel, profile, sourceRow) {
     header.append(item("p", "sa-note", "Published odds and bet structure were not recorded."));
   }
   root.append(header);
-  const verdict = item("section", "sa-verdict");
-  verdict.append(item("h4", "sa-heading", "WHY WE LIKE THIS HORSE"));
-  analysis.verdict.forEach(text => verdict.append(item("p", "", text)));
-  (profile.factors || []).filter(factor => factor.tone === "caution" &&
-    !factor.text.startsWith("The morning price")).slice(0, 2)
-    .forEach(factor => verdict.append(item("p", "horse-profile-factor-caution", factor.text)));
-  root.append(verdict);
+  if (!enhanced) {
+    const verdict = item("section", "sa-verdict");
+    verdict.append(item("h4", "sa-heading", "WHY WE LIKE THIS HORSE"));
+    analysis.verdict.forEach(text => verdict.append(item("p", "", text)));
+    (profile.factors || []).filter(factor => factor.tone === "caution" &&
+      !factor.text.startsWith("The morning price")).slice(0, 2)
+      .forEach(factor => verdict.append(item("p", "horse-profile-factor-caution", factor.text)));
+    root.append(verdict);
+  }
 
-  const factors = item("section", "sa-section");
-  factors.append(item("h4", "sa-heading", "KEY SELECTION FACTORS"));
-  const grid = item("div", "sa-factor-grid");
-  analysis.factors.forEach(factor => {
-    const card = item("div", "sa-factor");
-    card.append(item("strong", "", factor.name.toUpperCase()));
-    factor.statuses.forEach(status => card.append(item("span",
-      `sa-factor-status ${status.status.replaceAll(" ", "-")}`, `${status.system}: ${status.status}`)));
-    card.append(item("p", "", factor.evidence));
-    grid.append(card);
-  });
-  factors.append(grid, item("p", "sa-note",
-    "Qualification labels reflect recorded checks. Supporting statistics provide context and may differ from those used by the original check."));
-  root.append(factors);
+  if (enhanced) {
+    const intelligence = item("section", "sa-section sa-intelligence");
+    intelligence.append(item("h4", "sa-heading", "KEY RACING INTELLIGENCE"));
+    const grid = item("div", "sa-factor-grid");
+    analysis.intelligence.forEach(factor => {
+      const positive = analysis.positives.some(entry => entry.name === factor.name);
+      const card = item("div", `sa-factor${positive ? " positive" : ""}`);
+      card.append(item("strong", "", factor.name.toUpperCase()));
+      if (positive) card.append(item("span", "sa-intelligence-label", "✓ VERIFIED SUPPORT"));
+      card.append(item("p", "", factor.text));
+      grid.append(card);
+    });
+    intelligence.append(grid);
+    root.append(intelligence, renderSelectionConnections(profile.statistics));
+  } else {
+    const factors = item("section", "sa-section");
+    factors.append(item("h4", "sa-heading", "KEY SELECTION FACTORS"));
+    const grid = item("div", "sa-factor-grid");
+    analysis.factors.forEach(factor => {
+      const card = item("div", "sa-factor");
+      card.append(item("strong", "", factor.name.toUpperCase()));
+      factor.statuses.forEach(status => card.append(item("span",
+        `sa-factor-status ${status.status.replaceAll(" ", "-")}`, `${status.system}: ${status.status}`)));
+      card.append(item("p", "", factor.evidence));
+      grid.append(card);
+    });
+    factors.append(grid, item("p", "sa-note",
+      "Qualification labels reflect recorded checks. Supporting statistics provide context and may differ from those used by the original check."));
+    root.append(factors);
+  }
 
   const form = item("section", "sa-section");
   form.append(item("h4", "sa-heading", "RECENT RACING FORM"));
@@ -325,16 +371,21 @@ function renderSelectionAnalysis(panel, profile, sourceRow) {
   });
   form.append(runs, item("p", "sa-note", "Most recent first. Provider notes may describe earlier form, not the result of that race."));
   root.append(form);
+  if (enhanced) root.append(renderSelectionFilters(analysis.factors));
 
   const comparison = item("section", "sa-section");
   comparison.append(item("h4", "sa-heading", "PUNTINGIQ SELECTION vs AI MODEL"));
   const cards = item("div", "sa-comparison");
   const human = item("div", "sa-compare-card");
   human.append(item("strong", "", "PUNTINGIQ SELECTION"));
-  profile.selection_writeups.forEach(writeup => {
-    human.append(item("p", "", writeup.system === "Best Bets" ? "WHY THIS IS A BEST BET" : "WHY THIS IS A SYSTEM BET"));
-    writeup.paragraphs.filter(text => !text.startsWith("Barrier")).forEach(text => human.append(item("p", "", text)));
-  });
+  if (enhanced) {
+    human.append(item("p", "", profile.selection_writeups.map(writeup => writeup.system).join(" · ")));
+  } else {
+    profile.selection_writeups.forEach(writeup => {
+      human.append(item("p", "", writeup.system === "Best Bets" ? "WHY THIS IS A BEST BET" : "WHY THIS IS A SYSTEM BET"));
+      writeup.paragraphs.filter(text => !text.startsWith("Barrier")).forEach(text => human.append(item("p", "", text)));
+    });
+  }
   human.append(item("p", "sa-note", "Published odds and bet structures are shown above."));
   const ai = item("div", "sa-compare-card");
   ai.append(item("strong", "", "AI MODEL ASSESSMENT"),
@@ -358,6 +409,53 @@ function renderSelectionAnalysis(panel, profile, sourceRow) {
   });
   update();
   return update;
+}
+
+function renderSelectionConnections(stats) {
+  const section = item("section", "sa-section sa-connections");
+  section.append(item("h4", "sa-heading", "JOCKEY & TRAINER"));
+  const grid = item("div", "sa-factor-grid");
+  for (const [role, label] of [["jockey", "JOCKEY"], ["trainer", "TRAINER"]]) {
+    const card = item("div", "sa-factor");
+    const name = stats.race[role];
+    const record = stats.connections[role];
+    card.append(item("strong", "", name ? `${label}: ${name}` : `${label}: not recorded`));
+    if (record?.starts) {
+      const topThree = record.wins + record.seconds + record.thirds;
+      const rate = value => typeof value === "number" && Number.isFinite(value) ?
+        `${value.toFixed(1)}%` : "rate unavailable";
+      card.append(item("p", "", `${record.wins} win${record.wins === 1 ? "" : "s"} from ${
+        record.starts} start${record.starts === 1 ? "" : "s"} (${rate(record.win_rate)}); ` +
+        `${topThree} top-three finish${topThree === 1 ? "" : "es"} (${rate(record.place_rate)}) in the past 12 months.`));
+    } else {
+      card.append(item("p", "", "No verified 12-month record was available."));
+    }
+    grid.append(card);
+  }
+  section.append(grid, item("p", "sa-note",
+    "These records provide context; no comparable field benchmark was recorded."));
+  return section;
+}
+
+function renderSelectionFilters(factors) {
+  const section = item("details", "sa-section sa-filter-section");
+  section.append(item("summary", "", "VIEW SELECTION FILTERS"));
+  const labels = { qualified: "PASS", "not qualified": "FAIL",
+    "not assessed": "NOT EVALUATED", "not recorded": "DATA UNAVAILABLE" };
+  factors.forEach(factor => {
+    const row = item("div", "sa-filter-row");
+    row.append(item("strong", "", factor.name.toUpperCase()));
+    factor.statuses.forEach(status => {
+      const label = labels[status.status];
+      row.append(item("span", `sa-filter-status ${label.toLowerCase().replaceAll(" ", "-")}`,
+        `${status.system}: ${label}`));
+    });
+    row.append(item("p", "", factor.evidence));
+    section.append(row);
+  });
+  section.append(item("p", "sa-note",
+    "Supporting statistics provide context and may differ from those used by the original checks."));
+  return section;
 }
 
 function renderSelectionPerformance(performance) {

@@ -1,8 +1,11 @@
 # puntingiq-site
 
-Best Bets and System Bets profiles lead with their recorded selection checks,
-barrier evidence and preview-style form context. They compare the selection with
-the published morning AI Race-by-Race pick for all tiers; other profiles are unchanged.
+Best Bets and System Bets profiles lead with an evidence-ranked verdict, up to
+three supported positives and any identified risks. Racing intelligence,
+connections and recent form provide context; saved selection-filter results are
+available in an expandable section. The same analysis is used in the preview.
+Profiles compare the selection with the published morning AI Race-by-Race pick;
+other profiles and the underlying selection rules are unchanged.
 
 ## Next Race coverage
 
