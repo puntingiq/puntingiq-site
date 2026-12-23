@@ -271,6 +271,12 @@ export function validateLiveResults(data, expectedDate, now = Date.now()) {
         (row.publication_source !== undefined && row.publication_source !== "website") ||
         !["pending", "interim", "final", "refunded"].includes(row.status) ||
         (row.trophy !== undefined && row.trophy !== null && !["gold", "silver", "bronze"].includes(row.trophy)) ||
+        (row.position !== undefined && row.position !== null &&
+          (!Number.isInteger(row.position) || row.position < 1 || row.position > 99)) ||
+        ((row.hypothetical_win_return !== undefined || row.hypothetical_win_price !== undefined) &&
+          (row.status !== "final" || !Number.isFinite(row.hypothetical_win_return) ||
+            row.hypothetical_win_return < 0 || !Number.isFinite(row.hypothetical_win_price) ||
+            row.hypothetical_win_price <= 1)) ||
         (row.profit_units !== undefined && row.profit_units !== null && !Number.isFinite(row.profit_units))) {
       throw new Error("Invalid live result identity or settlement");
     }
@@ -369,6 +375,16 @@ export function validateLiveResults(data, expectedDate, now = Date.now()) {
         }
       }
     }
+  }
+}
+
+export function publishProfileResults(sourceDocument, detail) {
+  const targets = [sourceDocument];
+  const parent = sourceDocument.defaultView?.frameElement?.ownerDocument;
+  if (parent && parent !== sourceDocument) targets.push(parent);
+  for (const target of targets) {
+    target[Symbol.for("puntingiq.profile-results")] = detail;
+    target.dispatchEvent(new target.defaultView.CustomEvent("puntingiq:profile-results", { detail }));
   }
 }
 
@@ -489,6 +505,7 @@ export function mountLiveResults(script) {
       validateLiveResults(data, script.dataset.businessDate);
       const checked = Date.parse(data.checked_at);
       const delayed = data.error || !Number.isFinite(checked) || Date.now() - checked > 10 * 60000;
+      publishProfileResults(document, { data, delayed: Boolean(delayed), error: null });
       for (const section of sections) {
         const system = section.product ? data.systems[section.product] : null;
         if (section.product && !system) throw new Error("Results do not cover the visible betting system");
@@ -564,6 +581,7 @@ export function mountLiveResults(script) {
       }
     } catch (error) {
       console.error("TrackIQ live results:", error);
+      publishProfileResults(document, { data: null, delayed: true, error: error.message });
       for (const host of [hotHost, systemHost, jockeyHost, trainerHost]) {
         if (!host) continue;
         host.replaceChildren();

@@ -1,11 +1,19 @@
 # puntingiq-site
 
 Best Bets and System Bets profiles lead with an evidence-ranked verdict, up to
-three supported positives and any identified risks. Racing intelligence,
-connections and recent form provide context; saved selection-filter results are
-available in an expandable section. The same analysis is used in the preview.
-Profiles compare the selection with the published morning AI Race-by-Race pick;
-other profiles and the underlying selection rules are unchanged.
+three supported positives and any identified risks, followed by racing
+intelligence, the archived AI comparison and a separately labelled result.
+Recent form, selection-filter evidence, hypothetical method performance and
+additional statistics are expandable. Missing qualification outcomes are
+identified rather than inferred from general statistics. Saved pace labels are
+not treated as proof of racing patterns or tempo suitability.
+
+The comparison uses archived pre-race model values and the published morning
+AI Race-by-Race pick when available; file timestamps do not prove delivery.
+Verified results update via the existing live-results poller. Hypothetical
+one-unit WIN returns require a complete final field and matching archived WIN
+price; they are not actual member betting returns. Other profiles and the
+underlying selection rules are unchanged.
 
 ## Next Race coverage
 
